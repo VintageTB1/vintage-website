@@ -2,8 +2,8 @@
    Rules: animate transform and opacity only; respect prefers-reduced-motion; never block content if a library fails. */
 (function () {
   'use strict';
-  /* Emailed confirm/reset links from before the portal moved to /app/ land here: forward them. */
-  if (/^#(verify|reset)=/.test(location.hash) && location.pathname.indexOf('/app/') !== 0) { location.replace('/app/' + location.hash); return; }
+  /* Emailed confirm/reset links that land on the main site are forwarded to the client portal. */
+  if (/^#(verify|reset)=/.test(location.hash) && location.pathname.indexOf('/app/') !== 0) { location.replace('https://portal.vintageadvertising.online/' + location.hash); return; }
   var doc = document, root = doc.documentElement;
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;

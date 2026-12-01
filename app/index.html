@@ -38,7 +38,7 @@
   var legal={terms:"/terms-and-conditions/",privacy:"/privacy-policy/",refunds:"/refund-policy/"};
   addEventListener("hashchange",function(){var k=location.hash.replace("#","");if(legal[k])location.replace(legal[k])});
   if(legal[h]){location.replace(legal[h]);return}
-  if(!h){try{history.replaceState(null,"",location.pathname+location.search+"#portal")}catch(e){}}
+  if(!h||/^(portal|forms|handover|pay-|project|buy=)/.test(h)){location.replace('https://portal.vintageadvertising.online/'+(!h||h==='portal'?'':/^buy=/.test(h)?'#'+h:/^forms/.test(h)?'#/forms':/^handover/.test(h)?'#/handovers':/^pay-/.test(h)?'#/billing':'#/projects'));return}
 })();
 </script>
 

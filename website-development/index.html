@@ -33,7 +33,7 @@
 try{seen=sessionStorage.getItem('va_intro')==='1';sessionStorage.setItem('va_intro','1')}catch(e){}
 if(r){d.classList.add('no-intro')}else{d.classList.add('js-anim');if(seen||true)d.classList.add('no-intro');
 setTimeout(function(){if(!window.__vaReady)d.classList.remove('js-anim')},5000)}
-if(/^#(portal|admin|forms|handover|pay-|project)/.test(location.hash))location.replace('/app/'+location.hash);
+(function(){var h=location.hash,P='https://portal.vintageadvertising.online/';if(/^#admin/.test(h)){location.replace('/app/'+h);}else if(/^#(portal|forms|handover|pay-|project|buy=)/.test(h)){location.replace(P+(/^#buy=/.test(h)?h:/^#forms/.test(h)?'#/forms':/^#handover/.test(h)?'#/handovers':/^#pay-/.test(h)?'#/billing':/^#project/.test(h)?'#/projects':''));}})();
 window.VA_CONFIG={"backend":"https://vintage-backend-production.up.railway.app","ga4":"G-N744B6237N","email":"advertising.vintage1@gmail.com"};})();
 </script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Website Design & Development","description":"Professional website design and development for growing businesses worldwide. Business sites, online stores and redesigns, built mobile-first, fast and ready to be found.","url":"https://vintageadvertising.online/website-development/","provider":{"@id":"https://vintageadvertising.online/#organization"},"areaServed":["United States","United Kingdom","Canada","Australia","United Arab Emirates","South Africa"]}</script>
@@ -48,7 +48,7 @@ window.VA_CONFIG={"backend":"https://vintage-backend-production.up.railway.app",
 <nav class="nav" aria-label="Main"><a href="/#services">Services</a><a href="/portfolio/">Work</a><a href="/experience-studio/">Studio</a><a href="/pricing/">Pricing</a><a href="/about/">About</a><a href="/contact/">Contact</a><a class="nav-cta" href="/contact/" data-track="start_project_click">Start a Project</a></nav>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-panel" aria-label="Open menu"><i></i><i></i></button>
 </div></header>
-<div class="menu-panel" id="menu-panel"><a class="m-link" href="/#services">Services</a><a class="m-link" href="/portfolio/">Work</a><a class="m-link" href="/experience-studio/">Studio</a><a class="m-link" href="/pricing/">Pricing</a><a class="m-link" href="/about/">About</a><a class="m-link" href="/contact/">Contact</a><a class="m-link" href="/app/#portal">Client portal</a><a class="m-link" href="/contact/">Start a Project</a><p class="m-foot">Strategy. Creativity. Impact.<br><a href="mailto:advertising.vintage1@gmail.com">advertising.vintage1@gmail.com</a><br><a href="https://wa.me/263777209585" rel="noopener">WhatsApp +263777209585</a></p></div>
+<div class="menu-panel" id="menu-panel"><a class="m-link" href="/#services">Services</a><a class="m-link" href="/portfolio/">Work</a><a class="m-link" href="/experience-studio/">Studio</a><a class="m-link" href="/pricing/">Pricing</a><a class="m-link" href="/about/">About</a><a class="m-link" href="/contact/">Contact</a><a class="m-link" href="https://portal.vintageadvertising.online/">Client portal</a><a class="m-link" href="/contact/">Start a Project</a><p class="m-foot">Strategy. Creativity. Impact.<br><a href="mailto:advertising.vintage1@gmail.com">advertising.vintage1@gmail.com</a><br><a href="https://wa.me/263777209585" rel="noopener">WhatsApp +263777209585</a></p></div>
 <main id="main">
 
 <section class="page-hero">
@@ -82,13 +82,13 @@ window.VA_CONFIG={"backend":"https://vintage-backend-production.up.railway.app",
     <div class="plans" data-reveal><div class="plan"><h3>Starter</h3><p class="sub">A clean, fast site for a business getting started.</p>
 <div class="price">$250<small> one-time</small></div>
 <p class="sub">Optional care plan $30 per month</p>
-<ul class="list"><li>Up to 5 pages</li><li>Mobile-ready design</li><li>Contact form</li><li>Basic SEO setup</li><li>1 revision round</li><li>Launch support</li></ul><p style="margin-top:24px"><a class="btn" href="/app/#buy=websites:Starter" data-track="select_package">Choose Starter <span class="arr"></span></a></p></div><div class="plan"><span class="badge pop">Most chosen</span><h3>Growth</h3><p class="sub">A professional site that works as a sales tool.</p>
+<ul class="list"><li>Up to 5 pages</li><li>Mobile-ready design</li><li>Contact form</li><li>Basic SEO setup</li><li>1 revision round</li><li>Launch support</li></ul><p style="margin-top:24px"><a class="btn" href="https://portal.vintageadvertising.online/#buy=websites:Starter" data-track="select_package">Choose Starter <span class="arr"></span></a></p></div><div class="plan"><span class="badge pop">Most chosen</span><h3>Growth</h3><p class="sub">A professional site that works as a sales tool.</p>
 <div class="price">$600<small> one-time</small></div>
 <p class="sub">Optional care plan $60 per month</p>
-<ul class="list"><li>Up to 10 pages</li><li>Custom design</li><li>Blog or news section</li><li>Analytics dashboard</li><li>Speed optimisation</li><li>2 revision rounds</li><li>30 days of support</li></ul><p style="margin-top:24px"><a class="btn" href="/app/#buy=websites:Growth" data-track="select_package">Choose Growth <span class="arr"></span></a></p></div><div class="plan"><h3>Premium</h3><p class="sub">A store or larger site with integrations.</p>
+<ul class="list"><li>Up to 10 pages</li><li>Custom design</li><li>Blog or news section</li><li>Analytics dashboard</li><li>Speed optimisation</li><li>2 revision rounds</li><li>30 days of support</li></ul><p style="margin-top:24px"><a class="btn" href="https://portal.vintageadvertising.online/#buy=websites:Growth" data-track="select_package">Choose Growth <span class="arr"></span></a></p></div><div class="plan"><h3>Premium</h3><p class="sub">A store or larger site with integrations.</p>
 <div class="price">$1,200<small> one-time</small></div>
 <p class="sub">Optional care plan $100 per month</p>
-<ul class="list"><li>Online store or booking</li><li>Unlimited pages</li><li>Custom animations</li><li>Third-party integrations</li><li>Advanced SEO</li><li>3 revision rounds</li><li>60 days of support</li></ul><p style="margin-top:24px"><a class="btn" href="/app/#buy=websites:Premium" data-track="select_package">Choose Premium <span class="arr"></span></a></p></div></div>
+<ul class="list"><li>Online store or booking</li><li>Unlimited pages</li><li>Custom animations</li><li>Third-party integrations</li><li>Advanced SEO</li><li>3 revision rounds</li><li>60 days of support</li></ul><p style="margin-top:24px"><a class="btn" href="https://portal.vintageadvertising.online/#buy=websites:Premium" data-track="select_package">Choose Premium <span class="arr"></span></a></p></div></div>
     <p style="margin-top:30px" data-reveal><a class="link" href="/pricing/">Full pricing and payment terms</a></p>
   </div>
 </section>
@@ -131,7 +131,7 @@ window.VA_CONFIG={"backend":"https://vintage-backend-production.up.railway.app",
 <div><img src="/assets/vintage-advertising-logo.jpg" width="900" height="620" alt="Vintage Advertising. Strategy. Creativity. Impact." style="height:auto;width:200px"><p style="font-size:14px;max-width:34ch;color:var(--on-dark-soft)">Premium digital solutions for businesses worldwide, delivered online.</p></div>
 <div><h4>Services</h4><a href="/website-development/">Website Development</a><a href="/digital-marketing/">Digital Marketing</a><a href="/ai-chatbots/">AI Chatbots</a><a href="/care-plans/">Care Plans</a></div>
 <div><h4>Studio</h4><a href="/about/">About</a><a href="/portfolio/">Portfolio</a><a href="/experience-studio/">Experience Studio</a><a href="/pricing/">Pricing</a><a href="/faq/">FAQ</a><a href="/contact/">Contact</a></div>
-<div><h4>Legal</h4><a href="/privacy-policy/">Privacy</a><a href="/cookie-policy/">Cookies</a><a href="/terms-and-conditions/">Terms</a><a href="/refund-policy/">Refunds and cancellation</a><a href="/app/#portal">Client portal</a></div>
+<div><h4>Legal</h4><a href="/privacy-policy/">Privacy</a><a href="/cookie-policy/">Cookies</a><a href="/terms-and-conditions/">Terms</a><a href="/refund-policy/">Refunds and cancellation</a><a href="https://portal.vintageadvertising.online/">Client portal</a></div>
 </div>
 <div class="legal"><span>© 2026 Vintage Advertising. All rights reserved.</span><span>Concept projects shown on this site are fictional demonstrations, not client work.</span></div>
 </div></footer>

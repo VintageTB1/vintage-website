@@ -33,7 +33,7 @@
 try{seen=sessionStorage.getItem('va_intro')==='1';sessionStorage.setItem('va_intro','1')}catch(e){}
 if(r){d.classList.add('no-intro')}else{d.classList.add('js-anim');if(seen||true)d.classList.add('no-intro');
 setTimeout(function(){if(!window.__vaReady)d.classList.remove('js-anim')},5000)}
-if(/^#(portal|admin|forms|handover|pay-|project)/.test(location.hash))location.replace('/app/'+location.hash);
+(function(){var h=location.hash,P='https://portal.vintageadvertising.online/';if(/^#admin/.test(h)){location.replace('/app/'+h);}else if(/^#(portal|forms|handover|pay-|project|buy=)/.test(h)){location.replace(P+(/^#buy=/.test(h)?h:/^#forms/.test(h)?'#/forms':/^#handover/.test(h)?'#/handovers':/^#pay-/.test(h)?'#/billing':/^#project/.test(h)?'#/projects':''));}})();
 window.VA_CONFIG={"backend":"https://vintage-backend-production.up.railway.app","ga4":"G-N744B6237N","email":"advertising.vintage1@gmail.com"};})();
 </script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Contact","url":"https://vintageadvertising.online/contact/","description":"Tell us about your project. Vintage Advertising replies within two working days with clear next steps.","isPartOf":{"@id":"https://vintageadvertising.online/#website"},"inLanguage":"en"}</script>
@@ -47,7 +47,7 @@ window.VA_CONFIG={"backend":"https://vintage-backend-production.up.railway.app",
 <nav class="nav" aria-label="Main"><a href="/#services">Services</a><a href="/portfolio/">Work</a><a href="/experience-studio/">Studio</a><a href="/pricing/">Pricing</a><a href="/about/">About</a><a href="/contact/" aria-current="page">Contact</a><a class="nav-cta" href="/contact/" data-track="start_project_click">Start a Project</a></nav>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-panel" aria-label="Open menu"><i></i><i></i></button>
 </div></header>
-<div class="menu-panel" id="menu-panel"><a class="m-link" href="/#services">Services</a><a class="m-link" href="/portfolio/">Work</a><a class="m-link" href="/experience-studio/">Studio</a><a class="m-link" href="/pricing/">Pricing</a><a class="m-link" href="/about/">About</a><a class="m-link" href="/contact/">Contact</a><a class="m-link" href="/app/#portal">Client portal</a><a class="m-link" href="/contact/">Start a Project</a><p class="m-foot">Strategy. Creativity. Impact.<br><a href="mailto:advertising.vintage1@gmail.com">advertising.vintage1@gmail.com</a><br><a href="https://wa.me/263777209585" rel="noopener">WhatsApp +263777209585</a></p></div>
+<div class="menu-panel" id="menu-panel"><a class="m-link" href="/#services">Services</a><a class="m-link" href="/portfolio/">Work</a><a class="m-link" href="/experience-studio/">Studio</a><a class="m-link" href="/pricing/">Pricing</a><a class="m-link" href="/about/">About</a><a class="m-link" href="/contact/">Contact</a><a class="m-link" href="https://portal.vintageadvertising.online/">Client portal</a><a class="m-link" href="/contact/">Start a Project</a><p class="m-foot">Strategy. Creativity. Impact.<br><a href="mailto:advertising.vintage1@gmail.com">advertising.vintage1@gmail.com</a><br><a href="https://wa.me/263777209585" rel="noopener">WhatsApp +263777209585</a></p></div>
 <main id="main">
 
 <section class="page-hero"><div class="container"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><span aria-current="page">Contact</span></li></ol></nav><span class="eyebrow" data-fade>Contact</span><h1 class="display" style="font-size:clamp(2.4rem,6vw,5.2rem)"><span class="line"><span>Start a project</span></span><span class="line"><span>with us.</span></span></h1><p class="lede" data-reveal>Tell us about your business and what you want to achieve. We reply within two working days.</p></div></section>
@@ -63,14 +63,14 @@ window.VA_CONFIG={"backend":"https://vintage-backend-production.up.railway.app",
 </form></div>
 <div data-reveal><h3>Prefer email?</h3><p class="lede"><a class="link" href="mailto:advertising.vintage1@gmail.com">advertising.vintage1@gmail.com</a></p>
 <h3 style="margin-top:34px">WhatsApp</h3><p class="lede"><a class="link" href="https://wa.me/263777209585" rel="noopener" data-track="whatsapp_click">+263777209585</a></p><h3 style="margin-top:34px">What happens next</h3><ol class="list"><li>We read your message and reply within two working days.</li><li>We confirm scope and send a written quote.</li><li>A 50% deposit by bank transfer starts the work.</li></ol>
-<p class="note on-dark" style="margin-top:28px">Already a client? <a href="/app/#portal">Open your portal</a>.</p></div></div></section>
+<p class="note on-dark" style="margin-top:28px">Already a client? <a href="https://portal.vintageadvertising.online/">Open your portal</a>.</p></div></div></section>
 </main>
 <footer class="footer"><div class="container">
 <div class="foot-grid">
 <div><img src="/assets/vintage-advertising-logo.jpg" width="900" height="620" alt="Vintage Advertising. Strategy. Creativity. Impact." style="height:auto;width:200px"><p style="font-size:14px;max-width:34ch;color:var(--on-dark-soft)">Premium digital solutions for businesses worldwide, delivered online.</p></div>
 <div><h4>Services</h4><a href="/website-development/">Website Development</a><a href="/digital-marketing/">Digital Marketing</a><a href="/ai-chatbots/">AI Chatbots</a><a href="/care-plans/">Care Plans</a></div>
 <div><h4>Studio</h4><a href="/about/">About</a><a href="/portfolio/">Portfolio</a><a href="/experience-studio/">Experience Studio</a><a href="/pricing/">Pricing</a><a href="/faq/">FAQ</a><a href="/contact/">Contact</a></div>
-<div><h4>Legal</h4><a href="/privacy-policy/">Privacy</a><a href="/cookie-policy/">Cookies</a><a href="/terms-and-conditions/">Terms</a><a href="/refund-policy/">Refunds and cancellation</a><a href="/app/#portal">Client portal</a></div>
+<div><h4>Legal</h4><a href="/privacy-policy/">Privacy</a><a href="/cookie-policy/">Cookies</a><a href="/terms-and-conditions/">Terms</a><a href="/refund-policy/">Refunds and cancellation</a><a href="https://portal.vintageadvertising.online/">Client portal</a></div>
 </div>
 <div class="legal"><span>© 2026 Vintage Advertising. All rights reserved.</span><span>Concept projects shown on this site are fictional demonstrations, not client work.</span></div>
 </div></footer>
