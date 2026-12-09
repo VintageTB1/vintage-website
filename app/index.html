@@ -361,19 +361,12 @@ footer{margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:70
 .fab svg{width:22px;height:22px}
 .panel{position:fixed;z-index:130;background:var(--navy-deep);border:1px solid var(--silver-dim);border-radius:8px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 90px -20px rgba(0,0,0,.7);opacity:0;transform:translateY(18px) scale(.98);pointer-events:none;transition:opacity .3s,transform .35s;visibility:hidden}
 .panel.show{opacity:1;transform:none;pointer-events:auto;visibility:visible}
-#va{right:max(18px,env(safe-area-inset-right,0px));bottom:calc(86px + env(safe-area-inset-bottom,0px));width:min(400px,calc(100vw - 32px));height:min(600px,calc(100svh - 130px))}
-#cc{left:max(18px,env(safe-area-inset-left,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));width:min(400px,calc(100vw - 36px));height:min(560px,calc(100svh - 110px));z-index:135}
 .p-top{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid rgba(192,192,192,.12);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--silver)}
 .p-top i{width:8px;height:8px;border-radius:50%;background:var(--gold)}
 .p-top button{margin-left:auto;background:none;border:1px solid var(--silver-dim);color:var(--white);width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:1rem}
 .p-msgs{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px}
 .p-msgs .m a.plan-link,.m .go{display:inline-block;margin-top:8px;background:var(--gold);color:#1a1405;border:0;border-radius:999px;padding:0 16px;min-height:36px;font:500 .66rem var(--font-body);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;text-decoration:none;line-height:36px}
 .p-note{padding:0 18px 12px;font-size:.66rem;color:var(--slate)}
-.consent{padding:18px;font-size:.84rem;color:var(--muted);display:grid;gap:14px}
-.consent .btns{display:flex;gap:10px;flex-wrap:wrap}
-.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 18px 14px;max-height:170px;overflow-y:auto}
-.slots .chip{justify-content:center;text-align:center}
-.slots h5{grid-column:1/-1;margin:6px 0 0;font:500 .62rem var(--font-body);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
 
 /* admin leads */
 #adminleads{position:fixed;inset:0;z-index:145;background:var(--navy);overflow-y:auto;padding:80px max(16px,env(safe-area-inset-left,0px)) 60px;display:none}
@@ -549,27 +542,6 @@ function money(n){return CONFIG.currency+n.toLocaleString('en-US')}
 </script>
 
 
-<section class="panel" id="va" role="dialog" aria-label="Vintage Assistant" aria-modal="false">
-  <div class="p-top"><i></i>Vintage Assistant<button type="button" id="va-x" aria-label="Close assistant">×</button></div>
-  <div class="p-msgs" id="va-msgs" aria-live="polite"></div>
-  <div class="chips" id="va-chips"></div>
-  <form class="chat-form" id="va-form"><input id="va-in" type="text" placeholder="Ask about services or prices" aria-label="Your question" autocomplete="off" maxlength="300"><button type="submit">Send</button></form>
-  <p class="p-note" id="va-note">Answers come only from our price list and FAQ. Please do not share passwords or card details.</p>
-</section>
-
-<section class="panel" id="cc" role="dialog" aria-label="Vintage Concierge">
-  <div class="p-top"><i></i>Vintage Concierge<button type="button" id="cc-x" aria-label="Dismiss concierge">×</button></div>
-  <div class="consent" id="cc-consent">
-    <p>Hello. I can find the right package for you in about two minutes. I'll ask a few short questions about your business and contact details so we can follow up.</p>
-    <p>We store your answers to reply to you and do not share them. Never type passwords or card details here.</p>
-    <div class="btns"><button class="btn gold small" type="button" id="cc-yes">I agree, let's start</button><button class="btn small" type="button" id="cc-no">Not now</button></div>
-  </div>
-  <div class="p-msgs" id="cc-msgs" aria-live="polite" hidden></div>
-  <div class="chips" id="cc-chips" hidden></div>
-  <div class="slots" id="cc-slots" hidden></div>
-  <form class="chat-form" id="cc-form" hidden><input id="cc-in" type="text" aria-label="Your answer" autocomplete="off" maxlength="300"><button type="submit">Send</button></form>
-</section>
-
 <section id="adminleads" role="dialog" aria-label="Leads admin">
   <div class="al-in">
     <button class="btn small x" type="button" id="al-x" style="position:fixed;top:calc(18px + env(safe-area-inset-top,0px));right:max(18px,env(safe-area-inset-right,0px));z-index:2">Close</button>
@@ -583,7 +555,7 @@ function money(n){return CONFIG.currency+n.toLocaleString('en-US')}
 /* ===== BACKEND CONNECTION =====
    Set BACKEND_URL to the address of your Vintage backend (no trailing slash), for example
    'https://api.vintageadvertising.co.zw'. Leave it empty to run the old browser-only demo. */
-window.BACKEND_URL='https://vintage-backend-production.up.railway.app';
+window.BACKEND_URL='https://api.vintageadvertising.online';
 window.API=(function(){
   var base=String(window.BACKEND_URL||'').replace(/\/+$/,''),on=!!base,KEY='vintage_session',A={on:on,user:null,config:{paymentsMode:'bank',currency:'USD'}};
   var tok=null;try{tok=localStorage.getItem(KEY)}catch(e){}
@@ -647,198 +619,6 @@ window.API=(function(){
   /* shared guard: sensitive input */
   function sensitive(t){return /\b(?:\d[ -]?){13,19}\b/.test(t)||/\b(password|passcode|pin code|cvv|cvc|card number)\b/i.test(t)}
 
-  /* ---------- Vintage Assistant ---------- */
-  var va=document.getElementById('va'),fab=document.getElementById('va-fab'),vm=document.getElementById('va-msgs'),vchips=document.getElementById('va-chips');
-  var vhist=[],vbusy=false,vcount=0,vlast=0,vctl=null;
-  function allowedPrices(){var s={};Object.keys(CONFIG.pricing).forEach(function(k){CONFIG.pricing[k].plans.forEach(function(p){if(p.once!=null)s[p.once]=1;if(p.month!=null)s[p.month]=1})});return s}
-  function factsText(){
-    var out=[];Object.keys(CONFIG.pricing).forEach(function(k){var c=CONFIG.pricing[k];out.push(c.label+' ('+k+'): '+c.note);c.plans.forEach(function(p){out.push('- '+p.name+(p.pop?' (Most Popular)':'')+': '+p.desc+' '+(p.once!=null?'One-time '+money(p.once)+'. ':'')+(p.month!=null?(c.toggle?'Optional monthly care/support plan ':'Monthly ')+money(p.month)+'. ':'')+'Includes: '+p.features.join('; ')+'.')})});
-    out.push('FAQ:');CONFIG.faq.forEach(function(q){out.push('Q: '+q[0]+' A: '+q[1])});
-    out.push('Services: Website Design & Development; Digital Marketing (social media, SEO, paid ads, content, brand strategy); AI Chatbots (website and WhatsApp bots for support, lead capture, 24/7 booking). Custom quotes available through the contact form.');
-    return out.join('\n');
-  }
-  function scripted(q){
-    var s=q.toLowerCase(),K=CONFIG.knowledge;
-    function pl(k){var c=CONFIG.pricing[k];return c.label+': '+c.plans.map(function(p){return p.name+' '+(p.once!=null?money(p.once):money(p.month)+'/mo')}).join(', ')+'.'}
-    if(/(human|person|someone|agent)/.test(s))return 'Of course. Please use the contact form on this page and a person will reply within two working days.';
-    if(/(price|cost|how much|package|plan)/.test(s)){if(/web/.test(s))return pl('websites');if(/market|seo|social/.test(s))return pl('marketing');if(/bot|ai|chat/.test(s))return pl('ai');return pl('websites')+' '+pl('marketing')+' '+pl('ai')}
-    if(/(how long|week|time)/.test(s))return K.timeline;if(/(pay|deposit|invoice)/.test(s))return K.payment;if(/refund/.test(s))return K.refund;if(/cancel/.test(s))return K.cancel;if(/revision/.test(s))return K.revision;
-    return "I'm not sure about that and I don't want to guess. Please use the contact form so a person can help.";
-  }
-  function renderBot(node,text){
-    node.textContent='';
-    var re=/\[\[plan:([a-z]+)\|([A-Za-z ]+)\]\]/g,last=0,m,plain=text,links=[];
-    while((m=re.exec(text))){links.push([m[1],m[2].trim()])}
-    plain=text.replace(re,'').trim();node.appendChild(document.createTextNode(plain));
-    links.slice(0,2).forEach(function(l){var c=CONFIG.pricing[l[0]];if(!c)return;var p=c.plans.filter(function(x){return x.name===l[1]})[0];if(!p)return;
-      var b=el('button','go','Choose '+c.label+' '+p.name);b.type='button';b.addEventListener('click',function(){var price=p.once!=null?money(p.once)+' one-time':money(p.month)+' / month';openModal(c.label+' '+p.name,price)});node.appendChild(document.createElement('br'));node.appendChild(b)});
-  }
-  function vAdd(t,who){var d=el('div','m '+who);d.textContent=t;vm.appendChild(d);vm.scrollTop=vm.scrollHeight;return d}
-  async function vAsk(q){
-    q=q.trim();if(!q||vbusy)return;
-    if(sensitive(q)){vAdd(q.replace(/\d/g,'•'),'me');vAdd('Please do not share passwords or card details here. I can help with services, prices and how projects work.','bot');return}
-    if(Date.now()-vlast<1500){return}vlast=Date.now();
-    if(++vcount>30){vAdd('We have covered a lot. Please use the contact form to continue with a person.','bot');return}
-    vAdd(q,'me');vhist.push({r:'Visitor',t:q});
-    var node=el('div','m bot typing');node.innerHTML='<i></i><i></i><i></i>';vm.appendChild(node);vm.scrollTop=vm.scrollHeight;vbusy=true;
-    await capsReady;var text='';
-    if(API.on){
-      try{
-        var hist=vhist.slice(0,-1).slice(-8).map(function(h){return {role:h.r==='Visitor'?'user':'assistant',text:h.t}});
-        var rr=await API.post('/api/chat',{message:q,history:hist});text=(rr&&rr.reply)||'';
-      }catch(e){text=''}
-    }else if(cap.sample){
-      try{
-        vctl=new AbortController();
-        var convo=vhist.slice(-8).map(function(h){return h.r+': '+h.t}).join('\n');
-        var prompt='You are Vintage Assistant, the website helper for Vintage Advertising, a small agency in Zimbabwe.\nRULES:\n- Answer ONLY from the FACTS below. Never invent prices, discounts, promises, timelines or policies.\n- If the answer is not in the FACTS, say you are not sure and suggest the contact form on this page for a human.\n- Only quote prices exactly as written in FACTS, in US dollars.\n- Stay on topic (Vintage Advertising services, pricing, process). Politely decline anything else.\n- Never ask for or accept passwords or card details.\n- Keep replies under 70 words, plain text, no markdown.\n- When recommending a package, add a tag on its own like [[plan:websites|Growth]] (keys: websites, marketing, ai; names exactly as in FACTS). At most two tags.\n\nFACTS:\n'+factsText()+'\n\nCONVERSATION SO FAR:\n'+convo+'\n\nWrite the next reply from Vintage Assistant.';
-        var res=await cap.sample(prompt,{cache:false,signal:vctl.signal,modelTier:'quick',onText:function(o){node.className='m bot';renderBot(node,o.text)}});
-        text=(res&&res.text)||'';
-        var ok=allowedPrices(),bad=false;(text.match(/\$\s?([\d,]+(?:\.\d+)?)/g)||[]).forEach(function(m){var n=+m.replace(/[^\d.]/g,'');if(!ok[n])bad=true});
-        if(bad||!text.trim())text='';
-      }catch(e){text=''}
-    }
-    if(!text)text=scripted(q);
-    node.className='m bot';renderBot(node,text);vhist.push({r:'Assistant',t:text});vm.scrollTop=vm.scrollHeight;vbusy=false;
-  }
-  function vOpen(){va.classList.add('show');fab.setAttribute('aria-expanded','true');fab.style.visibility='hidden';setTimeout(function(){document.getElementById('va-in').focus()},300)}
-  function vClose(){va.classList.remove('show');fab.setAttribute('aria-expanded','false');fab.style.visibility='';fab.focus()}
-  if(fab)fab.addEventListener('click',vOpen);document.getElementById('va-x').addEventListener('click',vClose);
-  vAdd('Hello. I can help with our services, prices and how projects work. What would you like to know?','bot');
-  ['Which package suits a small shop?','Website prices','How do payments work?','Talk to a person'].forEach(function(c){var b=el('button','chip',c);b.type='button';b.addEventListener('click',function(){vAsk(c)});vchips.appendChild(b)});
-  document.getElementById('va-form').addEventListener('submit',function(e){e.preventDefault();var i=document.getElementById('va-in'),v=i.value;i.value='';vAsk(v)});
-  addEventListener('keydown',function(e){if(e.key==='Escape'&&va.classList.contains('show'))vClose()});
-  window.openAssistant=vOpen;
-
-  /* ---------- Vintage Concierge ---------- */
-  var cc=document.getElementById('cc'),cm=document.getElementById('cc-msgs'),cchips=document.getElementById('cc-chips'),cform=document.getElementById('cc-form'),cin=document.getElementById('cc-in'),cslots=document.getElementById('cc-slots');
-  var Q=[
-    {k:'business',q:'What is your business, and what do you sell?',ph:'e.g. a bakery in Harare'},
-    {k:'needs',q:'What do you need most?',chips:['A website','Marketing','An AI chatbot','Not sure']},
-    {k:'goals',q:'What is the main goal? For example more enquiries, bookings or sales.',ph:'Your main goal'},
-    {k:'budget',q:'Which budget range feels right?',chips:['Under $300','$300 to $700','$700 to $1,500','Over $1,500','Monthly under $200','Monthly $200 to $400','Monthly over $400']},
-    {k:'timeline',q:'When would you like to start?',chips:['This month','In 1 to 3 months','Just exploring']},
-    {k:'name',q:'Nice. What is your name?',ph:'Your name',v:function(t){return t.length>=2&&t.length<=60&&!/@|\d{5,}/.test(t)?'':'Please enter your name.'}},
-    {k:'email',q:'What is the best email address for you?',ph:'you@example.com',v:function(t){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(t)?'':'That email does not look right. Please check it.'}},
-    {k:'whatsapp',q:'And your WhatsApp number, with country code? Type "skip" if you prefer.',ph:'+263 77 000 0000',v:function(t){return /^skip$/i.test(t)||/^\+?[\d\s-]{8,16}$/.test(t)?'':'Please enter digits only, like +263 77 000 0000, or type skip.'}}
-  ];
-  var cs={i:-1,a:{},log:[],started:false,done:false,shown:false,rec:null};
-  function cAdd(t,who){var d=el('div','m '+who);d.textContent=t;cm.appendChild(d);cm.scrollTop=cm.scrollHeight;cs.log.push((who==='me'?'Visitor: ':'Concierge: ')+t);return d}
-  function cBot(t,delay,cb){var n=el('div','m bot typing');n.innerHTML='<i></i><i></i><i></i>';cm.appendChild(n);cm.scrollTop=cm.scrollHeight;setTimeout(function(){n.className='m bot';n.textContent=t;cs.log.push('Concierge: '+t);cm.scrollTop=cm.scrollHeight;if(cb)cb()},reduce?0:(delay||600))}
-  function cShow(){if(cs.shown||cs.done)return;cs.shown=true;ls(LS_FLAG,'1');cc.classList.add('show')}
-  function cHide(){cc.classList.remove('show')}
-  document.getElementById('cc-x').addEventListener('click',function(){cHide()});
-  document.getElementById('cc-no').addEventListener('click',function(){cHide()});
-  document.getElementById('cc-yes').addEventListener('click',function(){
-    document.getElementById('cc-consent').hidden=true;cm.hidden=false;cform.hidden=false;cs.started=true;cs.consent=new Date().toISOString();next();
-  });
-  function setInput(q){
-    cchips.innerHTML='';cchips.hidden=!q.chips;cin.placeholder=q.ph||'Type your answer';cin.value='';
-    if(q.chips){q.chips.forEach(function(c){var b=el('button','chip',c);b.type='button';b.addEventListener('click',function(){submit(c)});cchips.appendChild(b)})}
-    setTimeout(function(){cin.focus()},50);
-  }
-  function next(){cs.i++;if(cs.i>=Q.length)return finish();var q=Q[cs.i];cBot(q.q,500,function(){setInput(q)})}
-  var cbusy=false,cCount=0;
-  function submit(v){
-    v=v.trim();if(!v||cbusy||cs.done||cs.i<0||cs.i>=Q.length)return;
-    if(sensitive(v)){cAdd('(hidden)','me');cBot('Please do not share passwords or card details. Let us carry on without them.',300,function(){});return}
-    if(++cCount>40)return;
-    var q=Q[cs.i];
-    if(q.v){var m=q.v(v);if(m){cAdd(v,'me');cBot(m,300);return}}
-    cAdd(v,'me');cs.a[q.k]=/^skip$/i.test(v)?'':v;cchips.hidden=true;cchips.innerHTML='';next();
-  }
-  cform.addEventListener('submit',function(e){e.preventDefault();submit(cin.value)});
-
-  /* deterministic scoring and recommendation (code, not AI) */
-  function recommend(a){
-    var need=(a.needs||'').toLowerCase(),b=(a.budget||'').toLowerCase(),key='websites';
-    if(/market/.test(need))key='marketing';else if(/bot|ai/.test(need))key='ai';else if(/web/.test(need))key='websites';
-    else if(/monthly/.test(b))key='marketing';
-    var name='Growth';
-    if(/under \$300|monthly under/.test(b))name='Starter';else if(/over|monthly over/.test(b))name='Premium';
-    if(key==='marketing')name=({Starter:'Essential',Growth:'Growth',Premium:'Scale'})[name];
-    return {key:key,name:name};
-  }
-  function score(a){
-    var s=0,b=(a.budget||'').toLowerCase(),t=(a.timeline||'').toLowerCase();
-    if(/this month/.test(t))s+=3;else if(/1 to 3/.test(t))s+=2;else s+=0;
-    if(/over|\$700|monthly \$200|monthly over/.test(b))s+=2;else if(/\$300/.test(b))s+=1;
-    if(a.whatsapp)s+=1;if(a.email)s+=1;if((a.goals||'').length>12)s+=1;
-    return s>=6?'hot':s>=4?'warm':'cold';
-  }
-  function slotsList(){
-    var out=[],d=new Date();d.setHours(0,0,0,0);
-    while(out.length<4){d.setDate(d.getDate()+1);var w=d.getDay();if(w===0||w===6)continue;out.push(new Date(d))}
-    return out;
-  }
-  function finish(){
-    cchips.hidden=true;cform.hidden=true;
-    var r=cs.rec=recommend(cs.a),c=CONFIG.pricing[r.key],p=c.plans.filter(function(x){return x.name===r.name})[0]||c.plans[1];
-    var price=p.once!=null?money(p.once)+' one-time':money(p.month)+' per month';
-    cBot('Thank you, '+(cs.a.name||'there')+'. Based on what you told me, I would start with '+c.label+' '+p.name+' ('+price+'). '+p.desc,700,function(){
-      var b=el('button','go','Choose this package');b.type='button';b.addEventListener('click',function(){openModal(c.label+' '+p.name,price)});
-      var last=cm.lastChild;last.appendChild(document.createElement('br'));last.appendChild(b);
-      cBot('Would you like a free consultation? Pick a time and we will confirm by email.',700,function(){
-        if(API.on){slotsFromServer();return}
-        cslots.hidden=false;cslots.innerHTML='';
-        slotsList().forEach(function(d){var h=el('h5',null,d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short'}));cslots.appendChild(h);
-          ['09:00','11:00','14:00'].forEach(function(t){var s=el('button','chip',t);s.type='button';s.addEventListener('click',function(){pick(d,t)});cslots.appendChild(s)})});
-        var sk=el('button','chip','No call needed');sk.type='button';sk.style.gridColumn='1/-1';sk.addEventListener('click',function(){pick(null)});cslots.appendChild(sk);
-      });
-    });
-  }
-  async function slotsFromServer(){
-    cslots.hidden=false;cslots.innerHTML='';
-    var days=[];try{days=(await API.get('/api/slots')).days||[]}catch(e){}
-    days.forEach(function(d){cslots.appendChild(el('h5',null,d.label));
-      d.times.forEach(function(t){var b=el('button','chip',t.time);b.type='button';if(t.taken){b.disabled=true;b.title='Already booked';b.style.opacity='.4'}else b.addEventListener('click',function(){pickServer(d,t.time)});cslots.appendChild(b)})});
-    var sk=el('button','chip','No call needed');sk.type='button';sk.style.gridColumn='1/-1';sk.addEventListener('click',function(){pickServer(null)});cslots.appendChild(sk);
-  }
-  async function postLead(slotDate,slotTime){
-    var a=cs.a,r=cs.rec,c=CONFIG.pricing[r.key];
-    var summary=(a.name||'Visitor')+' runs '+(a.business||'a business')+'. Needs: '+(a.needs||'n/a')+'. Goal: '+(a.goals||'n/a')+'. Budget: '+(a.budget||'n/a')+'. Start: '+(a.timeline||'n/a')+'.';
-    var body={name:(a.name||'').slice(0,100),email:a.email||'',whatsapp:a.whatsapp||'',business:(a.business||'').slice(0,300),needs:(a.needs||'').slice(0,100),goals:(a.goals||'').slice(0,500),budget:(a.budget||'').slice(0,100),timeline:(a.timeline||'').slice(0,100),summary:summary.slice(0,1500),score:score(a),recommended:c.label+' '+r.name,transcript:cs.log.join('\n').slice(0,8000),consent:true};
-    if(slotDate){body.slotDate=slotDate;body.slotTime=slotTime}
-    try{await API.post('/api/leads',body);return 'ok'}catch(e){return e.error==='slot_taken'?'taken':'error'}
-  }
-  async function pickServer(day,t){
-    cslots.hidden=true;
-    if(day){cs.slot=day.label+' at '+t;cAdd('I would like '+cs.slot,'me')}else{cs.slot='';cAdd('No call needed','me')}
-    var r=await postLead(day?day.date:'',day?t:'');
-    if(r==='taken'){cs.slot='';cBot('Sorry, that time was just taken by someone else. Please pick another.',400,function(){slotsFromServer()});return}
-    cs.done=true;
-    if(r==='ok')cBot(day?'Booked: '+cs.slot+' (Harare time, pending confirmation). A person will email you to confirm.':'No problem. A person will follow up by email.',500,function(){cBot('Your details were sent to our team. We will be in touch within two working days.',500)});
-    else cBot('Sorry, we could not save your details just now. Please use the contact form on this page and we will help.',500);
-  }
-  function pick(d,t){
-    cslots.hidden=true;
-    if(d){cs.slot=d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+' at '+t;cAdd('I would like '+cs.slot,'me')}else cAdd('No call needed','me');
-    cs.done=true;saveLead().then(function(where){
-      cBot(d?'Booked: '+cs.slot+' (Harare time, pending confirmation). A person will email you to confirm.':'No problem. A person will follow up by email.',500,function(){
-        if(where==='local')cBot('Note for the site owner: this preview saved the lead in this browser only. Saving to a database and emailing it needs the backend step.',500);
-        else if(where==='db')cBot('Your details were sent to our team. We will be in touch within two working days.',500);
-      });
-    });
-  }
-  async function saveLead(){
-    await capsReady;var a=cs.a,r=cs.rec,c=CONFIG.pricing[r.key];
-    var summary=(a.name||'Visitor')+' runs '+(a.business||'a business')+'. Needs: '+(a.needs||'n/a')+'. Goal: '+(a.goals||'n/a')+'. Budget: '+(a.budget||'n/a')+'. Start: '+(a.timeline||'n/a')+'.';
-    var lead={name:a.name||'',email:a.email||'',whatsapp:a.whatsapp||'',business:a.business||'',needs:a.needs||'',goals:a.goals||'',budget:a.budget||'',timeline:a.timeline||'',summary:summary,
-      score:score(a),recommended:c.label+' '+r.name,consultation:cs.slot||'',status:'new',consent:cs.consent,created:new Date().toISOString(),transcript:cs.log.join('\n')};
-    if(cap.db&&cap.uid){try{await cap.db.collection('leads').doc(cap.uid).set(lead);return 'db'}catch(e){}}
-    try{var arr=JSON.parse(ls(LS_LOCAL)||'[]');lead.id='local-'+Date.now();arr.unshift(lead);ls(LS_LOCAL,JSON.stringify(arr.slice(0,50)))}catch(e){}
-    return 'local';
-  }
-  /* triggers: 20s, pricing section, exit intent; once per visitor */
-  var seen=true; /* the old website concierge never auto-opens inside the portal */
-  if(!seen){
-    setTimeout(function(){if(!va.classList.contains('show'))cShow()},20000);
-    var ps=document.getElementById('pricing');
-    if(ps&&window.IntersectionObserver){var io=new IntersectionObserver(function(en){if(en[0].isIntersecting){io.disconnect();setTimeout(function(){if(!va.classList.contains('show'))cShow()},1500)}},{threshold:.35});io.observe(ps)}
-    document.addEventListener('mouseout',function(e){if(!e.relatedTarget&&e.clientY<=0)cShow()});
-  }
-  window.openConcierge=function(){cs.shown=false;cShow()};
-
   /* ---------- Leads admin (#admin-leads) ---------- */
   var al=document.getElementById('adminleads'),alb=document.getElementById('al-body'),unsub=null,rows=[];
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -846,7 +626,7 @@ window.API=(function(){
   function renderLeads(banner){
     var h='';if(banner)h+='<div class="al-banner">'+banner+'</div>';
     h+='<div class="al-bar"><span class="grow">'+rows.length+' lead'+(rows.length===1?'':'s')+'</span><button class="btn small" type="button" id="al-csv">Export CSV</button></div>';
-    if(!rows.length)h+='<div class="al-table"><div class="al-empty">No leads yet. They appear here after a visitor finishes the Concierge conversation.</div></div>';
+    if(!rows.length)h+='<div class="al-table"><div class="al-empty">No leads yet. They appear here after a visitor completes the Experience Studio form.</div></div>';
     else{h+='<div class="al-table"><table><thead><tr><th>Lead</th><th>Score</th><th>Recommended</th><th>Summary</th><th>Status</th></tr></thead><tbody>';
       rows.forEach(function(r,i){h+='<tr><td><strong>'+esc(r.name)+'</strong><br>'+esc(r.email)+'<br>'+esc(r.whatsapp)+'<br><small>'+esc((r.created||'').slice(0,10))+'</small></td><td><span class="score '+esc(r.score)+'">'+esc(r.score)+'</span></td><td>'+esc(r.recommended)+'<br><small>'+esc(r.consultation)+'</small></td><td>'+esc(r.summary)+'<details><summary>Transcript</summary><div class="tr">'+esc(r.transcript)+'</div></details></td><td><select data-i="'+i+'" aria-label="Status for '+esc(r.name)+'">'+['new','contacted','won','lost'].map(function(s){return '<option'+(r.status===s?' selected':'')+'>'+s+'</option>'}).join('')+'</select></td></tr>'});
       h+='</tbody></table></div>'}
