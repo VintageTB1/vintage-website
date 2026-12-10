@@ -1,0 +1,143 @@
+/* Vintage Advertising: the house walk-through (homepage).
+   Two modes share one markup:
+   - default: a calm stack of rooms with still photographs (no JavaScript, reduced motion, data saver, video failure)
+   - html.has-walk: one sticky stage where scrolling walks a video through the house and each room's plaque fades in */
+
+.walk{position:relative;background:var(--navy-deep)}
+.walk__stage{position:relative}
+.walk__media,.walk__progress,.walk__index{display:none}
+
+/* ---------- still mode: each room is a full-height photograph with its plaque ---------- */
+.room{position:relative;min-height:100svh;display:flex;align-items:center;padding:calc(var(--header) + 40px) var(--gutter) 64px;background:linear-gradient(90deg,rgba(7,7,7,.78),rgba(7,7,7,.25) 70%),var(--bg,none) center/cover no-repeat,var(--navy-deep);isolation:isolate}
+.room--right{justify-content:flex-end;background:linear-gradient(270deg,rgba(7,7,7,.78),rgba(7,7,7,.25) 70%),var(--bg,none) center/cover no-repeat,var(--navy-deep)}
+.room--hero{align-items:flex-end;padding-bottom:clamp(64px,11vh,120px)}
+.room > *{position:relative;z-index:1;width:100%;max-width:var(--max);margin:0 auto}
+.room--right > .plaque{margin-left:auto;margin-right:0}
+.walk__skip{position:absolute;left:var(--gutter);bottom:74px;z-index:6;font:500 10.5px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--on-dark-soft);padding:10px 0;border-bottom:1px solid var(--line-dark);transition:color .4s,border-color .4s}
+.walk__skip:hover{color:var(--white);border-color:var(--copper)}
+
+/* ---------- hero copy ---------- */
+.heroCopy{max-width:760px}
+.heroCopy h1{font-size:clamp(2.7rem,7vw,6.4rem);font-weight:400;line-height:1;margin:22px 0 26px;text-shadow:0 2px 40px rgba(0,0,0,.55)}
+.heroCopy .lede{margin-bottom:38px;text-shadow:0 1px 24px rgba(0,0,0,.6)}
+.cue{display:flex;align-items:center;gap:16px;margin-top:44px;font:500 10.5px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--on-dark-soft)}
+.cue i{display:block;width:56px;height:1px;background:linear-gradient(90deg,var(--copper),transparent);animation:cueX 2.8s ease-in-out infinite;transform-origin:left}
+@keyframes cueX{0%{transform:scaleX(0)}55%{transform:scaleX(1)}100%{transform:scaleX(1);opacity:0}}
+
+/* ---------- the plaque: a brass-edged panel mounted in each room ---------- */
+.plaque{position:relative;width:min(470px,100%);padding:clamp(24px,2.6vw,38px);background:linear-gradient(180deg,rgba(16,15,14,.84),rgba(16,15,14,.7));border:1px solid rgba(192,138,98,.4);-webkit-backdrop-filter:blur(16px) saturate(1.1);backdrop-filter:blur(16px) saturate(1.1);box-shadow:0 34px 90px rgba(0,0,0,.5),inset 0 1px 0 rgba(243,236,223,.06)}
+.plaque::before,.plaque::after{content:"";position:absolute;width:14px;height:14px;border:solid var(--copper);pointer-events:none}
+.plaque::before{left:-1px;top:-1px;border-width:2px 0 0 2px}
+.plaque::after{right:-1px;bottom:-1px;border-width:0 2px 2px 0}
+.plaque .eyebrow{color:var(--copper);display:block;margin-bottom:18px}
+.plaque h2{font-size:clamp(2rem,3.4vw,3rem);font-weight:400;line-height:1.02}
+.plaque .tagline{font:italic 400 clamp(1.05rem,1.5vw,1.25rem)/1.35 var(--serif);color:var(--on-dark);margin:10px 0 0}
+.price-line{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;margin:20px 0 4px}
+.price-line b{font:400 clamp(2.3rem,3.6vw,3.2rem)/1 var(--serif);color:var(--copper)}
+.price-line span{font:500 10.5px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--on-dark-soft)}
+.plaque .care{font-size:13px;color:var(--on-dark-soft);margin:0 0 4px}
+.plaque .feat{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+.plaque .feat li{font-size:13.5px;line-height:1.4;padding:9px 0;border-top:1px solid var(--line-dark);color:var(--on-dark)}
+.plaque .actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:26px}
+.plaque .btn{padding:15px 24px;border-color:var(--copper)}
+.plaque .btn:hover{background:var(--copper);color:var(--navy-deep)}
+.plaque .link{color:var(--white)}
+.badge-pop{position:absolute;top:-1px;right:22px;transform:translateY(-50%);background:var(--copper);color:var(--navy-deep);font:600 9.5px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;padding:7px 11px}
+
+/* tier lists (studio, workshop) */
+.tiers{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--line-dark)}
+.tiers li{border-bottom:1px solid var(--line-dark)}
+.tiers a{display:grid;grid-template-columns:1fr auto;gap:2px 18px;align-items:baseline;padding:15px 0;transition:padding .5s var(--ease)}
+.tiers a:hover,.tiers a:focus-visible{padding-left:10px}
+.tiers .n{font:500 1.35rem/1.2 var(--serif);color:var(--white)}
+.tiers .p{font:400 1.45rem/1.2 var(--serif);color:var(--copper);text-align:right;white-space:nowrap}
+.tiers .p small{font:500 9.5px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--on-dark-soft)}
+.tiers .d{grid-column:1/-1;font-size:13px;color:var(--on-dark-soft);line-height:1.45}
+.tiers .pop{font:600 8.5px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--copper);margin-left:10px;vertical-align:middle;border:1px solid rgba(192,138,98,.5);padding:4px 6px}
+.plaque .fine{font-size:12.5px;line-height:1.55;color:var(--on-dark-soft);margin:16px 0 0}
+.terms{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--line-dark)}
+.terms li{display:grid;grid-template-columns:92px 1fr;gap:14px;padding:11px 0;border-bottom:1px solid var(--line-dark);font-size:13.5px;line-height:1.45}
+.terms b{font:500 10px/1.6 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--copper)}
+
+/* ---------- walk mode: one sticky stage, scroll drives the video ---------- */
+.has-walk .walk{height:calc(var(--walk-vh,15) * 60svh + 100svh)}
+.has-walk .walk__stage{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--navy-deep)}
+.has-walk .walk__media{display:block;position:absolute;inset:0;z-index:0;overflow:hidden}
+.walk__video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:var(--navy-deep);transform:scale(1.02)}
+.walk__shade{position:absolute;inset:0;background:radial-gradient(120% 100% at 50% 50%,transparent 45%,rgba(7,7,7,.55) 100%),linear-gradient(180deg,rgba(7,7,7,.5) 0%,transparent 22%,transparent 62%,rgba(7,7,7,.6) 100%)}
+.has-walk .room{position:absolute;inset:0;min-height:0;background:none;opacity:0;visibility:hidden;transition:opacity .7s var(--ease-in-out),visibility 0s .7s;padding:calc(var(--header) + 24px) var(--gutter) 90px}
+.has-walk .room.is-active{opacity:1;visibility:visible;transition:opacity .7s var(--ease-in-out)}
+.has-walk .room--hero{align-items:center;padding-bottom:90px}
+.room--hero::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(7,7,7,.82) 0%,rgba(7,7,7,.5) 45%,transparent 75%)}
+.room--hero .eyebrow{color:var(--copper)}
+.has-walk .room .plaque > *, .has-walk .room .heroCopy > *{opacity:0;transform:translate3d(0,18px,0);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.has-walk .room.is-active .plaque > *, .has-walk .room.is-active .heroCopy > *{opacity:1;transform:none}
+.has-walk .room.is-active .plaque > :nth-child(2),.has-walk .room.is-active .heroCopy > :nth-child(2){transition-delay:.08s}
+.has-walk .room.is-active .plaque > :nth-child(3),.has-walk .room.is-active .heroCopy > :nth-child(3){transition-delay:.16s}
+.has-walk .room.is-active .plaque > :nth-child(4),.has-walk .room.is-active .heroCopy > :nth-child(4){transition-delay:.24s}
+.has-walk .room.is-active .plaque > :nth-child(n+5),.has-walk .room.is-active .heroCopy > :nth-child(n+5){transition-delay:.32s}
+.has-walk .plaque{transition:none}
+.has-walk .walk__progress{display:block;position:absolute;z-index:5;right:calc(var(--gutter) * .5);top:50%;height:min(300px,40svh);width:1px;transform:translateY(-50%);background:var(--line-dark)}
+.has-walk .walk__progress i{position:absolute;left:0;top:0;width:1px;height:100%;background:var(--copper);transform-origin:top;transform:scaleY(0)}
+.has-walk .walk__index{display:flex;flex-direction:column;gap:6px;position:absolute;z-index:6;right:calc(var(--gutter) * .5 - 14px);top:50%;transform:translateY(-50%)}
+.walk__index button{position:relative;width:29px;height:29px;display:grid;place-items:center}
+.walk__index button::before{content:"";width:7px;height:7px;border-radius:50%;border:1px solid var(--copper);background:transparent;transition:background .4s,transform .4s var(--ease)}
+.walk__index button[aria-current="true"]::before{background:var(--copper);transform:scale(1.35)}
+.walk__index button span{position:absolute;right:34px;white-space:nowrap;font:500 10px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--white);background:rgba(7,7,7,.8);padding:8px 10px;opacity:0;transform:translateX(6px);pointer-events:none;transition:opacity .35s,transform .35s var(--ease)}
+.walk__index button:hover span,.walk__index button:focus-visible span{opacity:1;transform:none}
+.has-walk .walk__skip{bottom:74px}
+
+/* a quiet strip under the stage: where the walk ends */
+.walk-end{background:var(--navy-deep)}
+
+/* ---------- phones: video on top, plaque beneath ---------- */
+@media (max-width:760px){
+  .plaque .feat{grid-template-columns:1fr}
+  .room,.room--right{background:linear-gradient(180deg,rgba(7,7,7,.35),rgba(7,7,7,.85)),var(--bg,none) center/cover no-repeat,var(--navy-deep);align-items:flex-end;justify-content:stretch}
+  .room--right > .plaque{margin-left:0}
+  .plaque{width:100%}
+  .has-walk .walk__media{bottom:auto;height:46svh;min-height:230px}
+  .has-walk .walk__shade{background:linear-gradient(180deg,rgba(7,7,7,.55) 0%,transparent 28%,transparent 70%,var(--navy-deep) 100%)}
+  .has-walk .room{top:46svh;min-height:0;inset:auto 0 0 0;height:calc(100svh - 46svh);align-items:flex-start;padding:10px var(--gutter) 46px;background:none}
+  .has-walk .room--hero{top:0;height:100svh;align-items:flex-end;padding:0 var(--gutter) 64px}
+  .has-walk .room--hero .heroCopy{background:linear-gradient(180deg,transparent,rgba(7,7,7,.0))}
+  .has-walk .plaque{background:rgba(16,15,14,.94);padding:20px 18px 18px;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+  .has-walk .plaque .eyebrow{margin-bottom:10px;font-size:10px}
+  .has-walk .badge-pop{top:46px;right:16px;transform:none}
+  .has-walk .plaque h2{font-size:1.75rem}
+  .has-walk .plaque .tagline{display:none}
+  .has-walk .price-line{margin:10px 0 2px}
+  .has-walk .price-line b{font-size:2.1rem}
+  .has-walk .plaque .feat{margin-top:10px}
+  .has-walk .plaque .feat li{padding:6px 0;font-size:12.5px}
+  .has-walk .plaque .feat li:nth-child(n+4){display:none}
+  .has-walk .plaque .actions{margin-top:14px;gap:10px 20px}
+  .has-walk .plaque .btn{padding:13px 18px;font-size:10.5px}
+  .has-walk .plaque .care{font-size:12px}
+  .has-walk .tiers{margin-top:12px}
+  .has-walk .tiers a{padding:9px 0}
+  .has-walk .tiers .n{font-size:1.15rem}.has-walk .tiers .p{font-size:1.25rem}
+  .has-walk .tiers .d{display:none}
+  .has-walk .plaque .fine{font-size:11.5px;margin-top:10px}
+  .has-walk .terms li{padding:7px 0;font-size:12.5px;grid-template-columns:78px 1fr}
+  .has-walk .terms li:nth-child(n+4){display:none}
+  .has-walk .walk__progress{top:calc(23svh);height:30svh;right:8px}
+  .has-walk .walk__index{top:calc(23svh);right:-6px}
+  .has-walk .walk__index button span{display:none}
+  .has-walk .walk__skip{left:var(--gutter);bottom:14px;font-size:9.5px}
+  .heroCopy h1{font-size:clamp(2.5rem,13vw,3.6rem)}
+  .heroCopy .lede{font-size:1rem;margin-bottom:26px}
+  .cue{margin-top:28px}
+}
+@media (max-height:620px) and (max-width:760px){
+  .has-walk .walk__media{height:38svh}
+  .has-walk .room{top:38svh;height:calc(100svh - 38svh)}
+  .has-walk .plaque .feat{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .has-walk .room,.has-walk .room .plaque > *{transition:none}
+}
+
+/* ---------- sections that follow the walk ---------- */
+.svc4 a{grid-template-columns:70px minmax(0,1fr) minmax(0,1.1fr) 40px}
+.price-hint{font:500 10.5px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--copper)}

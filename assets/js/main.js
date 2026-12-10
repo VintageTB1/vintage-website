@@ -106,6 +106,13 @@
         .then(function () { submit.disabled = false; });
     });
   });
+  /* /contact/?service=custom (and ai, website, marketing) preselects the service */
+  (function () {
+    var q = ''; try { q = (new URLSearchParams(location.search).get('service') || '').toLowerCase(); } catch (e) { return; }
+    var map = { custom: 'Custom technology', ai: 'AI automation', website: 'Website', marketing: 'Marketing' };
+    var sel = $('#c-service'); if (!sel || !map[q]) return;
+    $$('option', sel).forEach(function (o) { if (o.textContent === map[q]) sel.value = o.value || o.textContent; });
+  })();
   $$('[data-track]').forEach(function (a) { a.addEventListener('click', function () { window.vaTrack(a.getAttribute('data-track'), { page: location.pathname }); }); });
 
   /* ---------- choreography ---------- */

@@ -11,7 +11,7 @@
     var cat = data.filter(function (c) { return c.key === $('e-cat').value; })[0]; if (!cat) return;
     var p = cat.plans.filter(function (x) { return x.name === $('e-plan').value; })[0] || cat.plans[0];
     var care = $('e-care').checked, h = '<strong>' + esc(p.name) + '</strong><br>';
-    if (p.once != null) h += money(p.once) + ' one-time' + (care && p.month != null ? ' + ' + money(p.month) + ' per month care plan' : '');
+    if (p.once != null) h += money(p.once) + ' one-time' + (care && p.month != null ? ' + ' + money(p.month) + ' per month ' + (cat.key === 'websites' ? 'care plan' : 'monthly plan') : '');
     else h += money(p.month) + ' per month';
     $('e-out').innerHTML = h;
   }
