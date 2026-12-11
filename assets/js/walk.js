@@ -31,6 +31,7 @@
   video.muted = true; video.setAttribute('playsinline', ''); video.preload = 'auto';
   video.src = small ? video.getAttribute('data-mobile') : video.getAttribute('data-desktop');
   video.addEventListener('loadedmetadata', function () { if (video.duration && isFinite(video.duration)) DUR = video.duration; ready = true; kick(); });
+  video.addEventListener('seeked', kick);
   video.addEventListener('error', stills);
   setTimeout(function () { if (video.readyState < 2 && root.classList.contains('has-walk')) stills(); }, 20000);
 
@@ -68,15 +69,18 @@
     var dt = Math.min(0.1, (ts - (lastTs || ts)) / 1000); lastTs = ts;
     var p = progress();
     tTar = p * Math.max(0, DUR - 0.04);
-    var k = 1 - Math.exp(-dt * 9);          // frame-rate independent easing
+    var k = 1 - Math.exp(-dt * 12);          // frame-rate independent easing
     tCur += (tTar - tCur) * k;
     if (Math.abs(tTar - tCur) < 0.004) tCur = tTar;
-    if (ready && Math.abs(video.currentTime - tCur) > 0.02) { try { video.currentTime = tCur; } catch (e) { /* seeking not ready yet */ } }
+    /* Every frame in the file is a keyframe, so a seek is cheap. Never queue a new seek while one is still running, and only seek when the picture would actually change (one frame is 1/24 s). */
+    if (ready && !video.seeking && Math.abs(video.currentTime - tCur) >= 0.02) {
+      try { video.currentTime = Math.round(tCur * 24) / 24 + 0.001; } catch (e) { /* seeking not ready yet */ }
+    }
     var idx = -1;
     for (var i = 0; i < rooms.length; i++) if (tTar >= from[i] && tTar <= to[i]) { idx = i; break; }
     setActive(idx);
     if (bar) bar.style.transform = 'scaleY(' + p.toFixed(4) + ')';
-    if (tCur !== tTar) requestAnimationFrame(frame); else { running = false; lastTs = 0; }
+    if (tCur !== tTar || video.seeking) requestAnimationFrame(frame); else { running = false; lastTs = 0; }
   }
   function kick() { if (!running) { running = true; requestAnimationFrame(frame); } }
   addEventListener('scroll', kick, { passive: true });

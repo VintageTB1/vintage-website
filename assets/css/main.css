@@ -343,3 +343,16 @@ form.f{display:grid;gap:26px}
 .tool select option{color:#100F0E;background:#fff}.tool input[type=color]{width:100%;height:46px;padding:2px;border:1px solid rgba(128,128,128,.55);background:transparent}
 .tool .result{font-size:15px;line-height:1.6}.tool .result strong{font-weight:500}
 .tool{color:var(--navy)}.tool .note,.tool small{color:var(--slate)}.tool .result strong{color:var(--navy)}
+
+/* concept tiles: picture + the paid package each mock site represents */
+.work__art{padding:0}.work__art::before,.work__art::after{display:none}
+.work__art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.work__plan{position:absolute;left:14px;bottom:14px;z-index:2;display:inline-flex;gap:8px;align-items:baseline;padding:9px 13px;background:rgba(16,15,14,.86);color:var(--ivory);border:1px solid rgba(192,138,98,.5);font:500 10px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;backdrop-filter:blur(6px)}
+.work__plan b{color:var(--copper);font-weight:600}
+.va-demo-banner{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:center}
+.va-demo-banner a{color:var(--copper);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.va-demo-banner .va-plan{font-weight:600}
+.vd-photo{background:linear-gradient(transparent 55%,rgba(0,0,0,.25)),url("../concepts/hero-5.jpg") 30% 60%/cover;min-height:150px}
+.vd-stay:nth-child(2) .vd-photo{background-position:70% 40%}.vd-stay:nth-child(3) .vd-photo{background-position:10% 80%}
+.vd-swatch{background:url("../concepts/hero-4.jpg") 50% 85%/cover}
+.vd-prod:nth-child(2n) .vd-swatch{background-position:20% 90%}.vd-prod:nth-child(3n) .vd-swatch{background-position:85% 70%}

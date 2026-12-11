@@ -2,7 +2,7 @@
    Each one has its own layout and a few working sample interactions (tabs, filters, a basket, a booking form). */
 (function(){
  var modal=document.createElement('div');modal.className='va-demo';modal.id='va-demo';modal.setAttribute('aria-hidden','true');modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-label','Concept project preview');
- modal.innerHTML='<div class="va-demo-shell"><button class="va-demo-close" type="button" aria-label="Close preview">Close</button><div class="va-demo-banner">Concept project: a fictional demonstration created by Vintage Advertising. Not a real client.</div><div class="va-demo-site" id="va-demo-site"></div></div>';
+ modal.innerHTML='<div class="va-demo-shell"><button class="va-demo-close" type="button" aria-label="Close preview">Close</button><div class="va-demo-banner"><span>Concept project: a fictional demonstration created by Vintage Advertising. Not a real client.</span><span class="va-plan" id="va-demo-plan"></span></div><div class="va-demo-site" id="va-demo-site"></div></div>';
  document.body.appendChild(modal);
  var site=document.getElementById('va-demo-site'),close=modal.querySelector('.va-demo-close'),lastFocus=null;
 
@@ -85,19 +85,14 @@
   },foot:'STAY EASY'}
  ];
 
- var heroPhotos=[
- 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1800&q=80',
- 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1800&q=80',
- 'https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=1800&q=80',
- 'https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=1800&q=80',
- 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1800&q=80',
- 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1800&q=80'
- ];
+ var base=(document.currentScript&&document.currentScript.src||'/assets/js/concepts.js').replace(/js\/concepts\.js.*$/,'concepts/');
+ var heroPhotos=[0,1,2,3,4,5].map(function(i){return base+'hero-'+i+'.jpg'});
+ var plans=[['Growth','$3,000'],['Premium','$5,500'],['Growth','$3,000'],['Starter','$1,500'],['Premium','$5,500'],['Growth','$3,000']];
 
  function openConcept(i){var c=concepts[i];if(!c)return;lastFocus=document.activeElement;
   site.style.setProperty('--demo-hero-image','url("'+heroPhotos[i]+'")');
   site.style.setProperty('--demo-accent',c.accent);site.style.setProperty('--demo-deep',c.deep);site.style.setProperty('--demo-tile',c.tile);site.style.color=c.ink;site.style.background=c.bg;
-  site.setAttribute('data-cidx',String(i));
+  site.setAttribute('data-cidx',String(i));var pl=document.getElementById('va-demo-plan');if(pl)pl.innerHTML='Shows what the '+plans[i][0]+' website package ('+plans[i][1]+' one-time) can build. <a href="'+base.replace('assets/concepts/','pricing/')+'">See the packages</a>';
   site.innerHTML='<nav class="va-demo-nav" id="va-demo-top"><div class="va-demo-brand">'+c.brand+'</div><div class="va-demo-navlinks">'+c.nav.map(function(n){return '<a href="#va-demo-details">'+n+'</a>'}).join('')+'<a class="va-demo-cta" href="#va-demo-details">'+c.cta+'</a></div></nav>'+
    '<header class="va-demo-hero"><span class="va-demo-kicker">'+c.kicker+'</span><h2>'+c.title+'</h2><p>'+c.desc+'</p><a class="va-demo-cta vd-herobtn" href="#va-demo-details">'+c.cta+' &rarr;</a></header>'+
    '<div id="va-demo-details">'+c.body()+'</div>'+foot(c.foot,'Concept website');
