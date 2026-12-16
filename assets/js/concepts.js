@@ -87,7 +87,7 @@
 
  var base=(document.currentScript&&document.currentScript.src||'/assets/js/concepts.js').replace(/js\/concepts\.js.*$/,'concepts/');
  var heroPhotos=[0,1,2,3,4,5].map(function(i){return base+'hero-'+i+'.jpg'});
- var plans=[['Growth','$3,000'],['Premium','$5,500'],['Growth','$3,000'],['Starter','$1,500'],['Premium','$5,500'],['Growth','$3,000']];
+ var plans=[['Growth','$3,000'],['Premium','$5,500'],['Starter','$1,500'],['Starter','$1,500'],['Premium','$5,500'],['Growth','$3,000']];
 
  function openConcept(i){var c=concepts[i];if(!c)return;lastFocus=document.activeElement;
   site.style.setProperty('--demo-hero-image','url("'+heroPhotos[i]+'")');
