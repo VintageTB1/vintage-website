@@ -29,7 +29,7 @@
     sec('vd-alt','Find us','Open for dinner, Tuesday to Sunday','<div class="vd-cols"><div><strong>Hours</strong><p>Tue to Thu 17:30 to 22:00<br>Fri to Sun 12:00 to 23:00<br>Monday closed</p></div><div><strong>Address</strong><p>12 Quayside Lane<br>Harbour Point</p></div><div><strong>Private dining</strong><p>A table for up to 14 guests, set for your occasion.</p></div></div>');
   },foot:'HARBOUR &amp; HEARTH'},
  /* 1 Gym */
- {brand:'NORTHFIELD',nav:['Timetable','Coaches','Membership'],kicker:'Move with intention',title:'Stronger every<br><em>single day.</em>',desc:'A bold fitness studio concept with clear class discovery, coach profiles and a focused membership journey.',cta:'Explore classes',accent:'#d3ff55',deep:'#243d32',bg:'#101a18',tile:'#1e2d28',ink:'#f2f4eb',
+ {frame:'/concepts/northfield-fitness/',brand:'NORTHFIELD FITNESS',nav:['Timetable','Coaches','Membership'],kicker:'Move with intention',title:'Stronger every<br><em>single day.</em>',desc:'A bold fitness studio concept with clear class discovery, coach profiles and a focused membership journey.',cta:'Explore classes',accent:'#d3ff55',deep:'#243d32',bg:'#101a18',tile:'#1e2d28',ink:'#f2f4eb',
   body:function(){
    var days=[['Mon',[['06:00','Strength Base','Tendai','4 spots'],['12:15','Conditioning 45','Rudo','9 spots'],['18:00','Strength Base','Tendai','2 spots']]],['Tue',[['06:30','Mobility Flow','Anesu','8 spots'],['17:30','Engine Room','Rudo','5 spots'],['19:00','Boxing Fundamentals','Kuda','Full']]],['Wed',[['06:00','Strength Base','Tendai','6 spots'],['12:15','Conditioning 45','Rudo','7 spots'],['18:00','Open Gym','Coach on floor','12 spots']]],['Thu',[['06:30','Mobility Flow','Anesu','10 spots'],['17:30','Engine Room','Rudo','3 spots'],['19:00','Boxing Fundamentals','Kuda','6 spots']]],['Fri',[['06:00','Strength Base','Tendai','5 spots'],['12:15','Conditioning 45','Rudo','8 spots'],['17:00','Friday Finisher','Whole team','10 spots']]]];
    var tt=days.map(function(d){return '<ul class="vd-class">'+d[1].map(function(c){return '<li><time>'+c[0]+'</time><div><strong>'+c[1]+'</strong><span>with '+c[2]+'</span></div><em class="'+(c[3]==='Full'?'is-full':'')+'">'+c[3]+'</em></li>'}).join('')+'</ul>'});
@@ -87,7 +87,7 @@
 
  var base=(document.currentScript&&document.currentScript.src||'/assets/js/concepts.js').replace(/js\/concepts\.js.*$/,'concepts/');
  var heroPhotos=[0,1,2,3,4,5].map(function(i){return base+'hero-'+i+'.jpg'});
- var plans=[['Starter','$1,500'],['Premium','$5,500'],['Starter','$1,500'],['Starter','$1,500'],['Premium','$5,500'],['Growth','$3,000']];
+ var plans=[['Starter','$1,500'],['Growth','$3,000'],['Starter','$1,500'],['Starter','$1,500'],['Premium','$5,500'],['Growth','$3,000']];
 
  function openConcept(i){var c=concepts[i];if(!c)return;lastFocus=document.activeElement;
   site.style.setProperty('--demo-hero-image','url("'+heroPhotos[i]+'")');
