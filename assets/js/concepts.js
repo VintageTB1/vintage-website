@@ -16,7 +16,7 @@
 
  var concepts=[
  /* 0 Restaurant */
- {brand:'HARBOUR &amp; HEARTH',nav:['Our story','Menu','Find us'],kicker:'A place to slow down',title:'Good food.<br><em>Long evenings.</em>',desc:'A warm, editorial restaurant experience built around seasonal plates, thoughtful details and the pleasure of gathering.',cta:'Reserve a table',accent:'#b56a45',deep:'#472d2b',bg:'#f2e9dd',tile:'#e8d8c6',ink:'#30231e',
+ {frame:'/concepts/harbour-and-hearth/',brand:'HARBOUR &amp; HEARTH',nav:['Our story','Menu','Find us'],kicker:'A place to slow down',title:'Good food.<br><em>Long evenings.</em>',desc:'A warm, editorial restaurant experience built around seasonal plates, thoughtful details and the pleasure of gathering.',cta:'Reserve a table',accent:'#b56a45',deep:'#472d2b',bg:'#f2e9dd',tile:'#e8d8c6',ink:'#30231e',
   body:function(){
    var menu=[
     [['Charred corn soup','Smoked butter, chilli oil, toasted seeds','8'],['Market salad','Seasonal leaves, soft cheese, honey dressing','9'],['Warm flatbread','Whipped garlic butter, herbs','6']],
@@ -87,7 +87,7 @@
 
  var base=(document.currentScript&&document.currentScript.src||'/assets/js/concepts.js').replace(/js\/concepts\.js.*$/,'concepts/');
  var heroPhotos=[0,1,2,3,4,5].map(function(i){return base+'hero-'+i+'.jpg'});
- var plans=[['Growth','$3,000'],['Premium','$5,500'],['Starter','$1,500'],['Starter','$1,500'],['Premium','$5,500'],['Growth','$3,000']];
+ var plans=[['Starter','$1,500'],['Premium','$5,500'],['Starter','$1,500'],['Starter','$1,500'],['Premium','$5,500'],['Growth','$3,000']];
 
  function openConcept(i){var c=concepts[i];if(!c)return;lastFocus=document.activeElement;
   site.style.setProperty('--demo-hero-image','url("'+heroPhotos[i]+'")');
