@@ -63,7 +63,7 @@
     sec('vd-cta','Contact','Have something in mind?','<p class="vd-lead">Tell us a little about it. We reply within two working days.</p>'+form('msg',[['Your email','email',''],['What are you making?','text','']],'Send message','Thank you. This is a concept, so no message was sent.'));
   },foot:'KRAFT STUDIO'},
  /* 4 Grocer */
- {brand:'GREEN LEAF',nav:['This week','Our promise','Visit'],kicker:'Good things grow here',title:'Fresh choices.<br><em>Better days.</em>',desc:'A bright grocery brand concept that brings seasonal produce, local sourcing and everyday inspiration to the foreground.',cta:'Explore the market',accent:'#8dbb69',deep:'#294b35',bg:'#f2f4e9',tile:'#e0e9d2',ink:'#263b2b',
+ {frame:'/concepts/green-leaf/',brand:'GREEN LEAF',nav:['This week','Our promise','Visit'],kicker:'Good things grow here',title:'Fresh choices.<br><em>Better days.</em>',desc:'A bright grocery brand concept that brings seasonal produce, local sourcing and everyday inspiration to the foreground.',cta:'Explore the market',accent:'#8dbb69',deep:'#294b35',bg:'#f2f4e9',tile:'#e0e9d2',ink:'#263b2b',
   body:function(){
    var fresh=[['Sweet tomatoes','Grown 40 km away','2.20','per kg'],['Baby spinach','Picked this morning','1.80','per bunch'],['Butternut','Hardy and sweet','1.20','per kg'],['Ripe mangoes','At their best','3.00','per 6'],['Green beans','Crisp and tender','2.40','per 500 g'],['Sweet potatoes','Local grower','1.60','per kg']];
    var pantry=[['Stone-ground maize meal','Local mill','2.50','per 2 kg'],['Wildflower honey','Small-batch','5.80','per jar'],['Roasted peanut butter','Just peanuts and salt','3.90','per jar'],['Dried hibiscus','For a cold drink','2.90','per pack']];
@@ -87,7 +87,7 @@
 
  var base=(document.currentScript&&document.currentScript.src||'/assets/js/concepts.js').replace(/js\/concepts\.js.*$/,'concepts/');
  var heroPhotos=[0,1,2,3,4,5].map(function(i){return base+'hero-'+i+'.jpg'});
- var plans=[['Starter','$1,500'],['Growth','$3,000'],['Starter','$1,500'],['Starter','$1,500'],['Premium','$5,500'],['Growth','$3,000']];
+ var plans=[['Starter','$1,500'],['Growth','$3,000'],['Starter','$1,500'],['Starter','$1,500'],['Growth','$3,000'],['Growth','$3,000']];
 
  function openConcept(i){var c=concepts[i];if(!c)return;lastFocus=document.activeElement;
   site.style.setProperty('--demo-hero-image','url("'+heroPhotos[i]+'")');
