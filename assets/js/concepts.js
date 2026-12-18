@@ -53,7 +53,7 @@
     sec('vd-alt','The team','Meet your dentists','<div class="vd-cards">'+team.map(function(m){return '<article class="vd-card"><div class="vd-avatar">'+m[0].replace('Dr ','').charAt(0)+'</div><strong>'+m[0]+'</strong><em>'+m[1]+'</em></article>'}).join('')+'</div>');
   },foot:'DENTAL DIAL'},
  /* 3 Design studio */
- {frame:'/concepts/kraft-studio/',brand:'KRAFT STUDIO',nav:['Selected work','Approach','Contact'],kicker:'Independent creative studio',title:'Ideas with<br><em>an edge.</em>',desc:'A refined portfolio concept for a design studio, using expressive typography, generous space and a tactile visual language.',cta:'View selected work',accent:'#b6a2df',deep:'#40335c',bg:'#f0edf7',tile:'#e1daf0',ink:'#272039',
+ {brand:'KRAFT STUDIO',nav:['Selected work','Approach','Contact'],kicker:'Independent creative studio',title:'Ideas with<br><em>an edge.</em>',desc:'A refined portfolio concept for a design studio, using expressive typography, generous space and a tactile visual language.',cta:'View selected work',accent:'#b6a2df',deep:'#40335c',bg:'#f0edf7',tile:'#e1daf0',ink:'#272039',
   body:function(){
    var work=[['Tidewater Coffee','Identity','#40335c','#b6a2df'],['Fieldnote','Digital','#1f3d3a','#a8d8cf'],['Marrow &amp; Co','Identity','#5a2c3a','#f0b8c4'],['Lumen Health','Digital','#27406b','#a9c6f2'],['Oak Lane Books','Identity','#4a3a24','#e6cf9a'],['Parcel','Digital','#2d2d34','#d9d9e8']];
    var grid='<div class="vd-works">'+work.map(function(w){return '<article class="vd-work" data-kind="'+w[1]+'" style="--a:'+w[2]+';--b:'+w[3]+'"><div class="vd-art"><span>'+w[0].charAt(0)+'</span></div><strong>'+w[0]+'</strong><em>'+w[1]+'</em></article>'}).join('')+'</div>';
@@ -63,7 +63,7 @@
     sec('vd-cta','Contact','Have something in mind?','<p class="vd-lead">Tell us a little about it. We reply within two working days.</p>'+form('msg',[['Your email','email',''],['What are you making?','text','']],'Send message','Thank you. This is a concept, so no message was sent.'));
   },foot:'KRAFT STUDIO'},
  /* 4 Grocer */
- {frame:'/concepts/green-leaf/',brand:'GREEN LEAF',nav:['This week','Our promise','Visit'],kicker:'Good things grow here',title:'Fresh choices.<br><em>Better days.</em>',desc:'A bright grocery brand concept that brings seasonal produce, local sourcing and everyday inspiration to the foreground.',cta:'Explore the market',accent:'#8dbb69',deep:'#294b35',bg:'#f2f4e9',tile:'#e0e9d2',ink:'#263b2b',
+ {brand:'GREEN LEAF',nav:['This week','Our promise','Visit'],kicker:'Good things grow here',title:'Fresh choices.<br><em>Better days.</em>',desc:'A bright grocery brand concept that brings seasonal produce, local sourcing and everyday inspiration to the foreground.',cta:'Explore the market',accent:'#8dbb69',deep:'#294b35',bg:'#f2f4e9',tile:'#e0e9d2',ink:'#263b2b',
   body:function(){
    var fresh=[['Sweet tomatoes','Grown 40 km away','2.20','per kg'],['Baby spinach','Picked this morning','1.80','per bunch'],['Butternut','Hardy and sweet','1.20','per kg'],['Ripe mangoes','At their best','3.00','per 6'],['Green beans','Crisp and tender','2.40','per 500 g'],['Sweet potatoes','Local grower','1.60','per kg']];
    var pantry=[['Stone-ground maize meal','Local mill','2.50','per 2 kg'],['Wildflower honey','Small-batch','5.80','per jar'],['Roasted peanut butter','Just peanuts and salt','3.90','per jar'],['Dried hibiscus','For a cold drink','2.90','per pack']];
@@ -74,7 +74,7 @@
     sec('','Visit','Come and see us','<div class="vd-cols"><div><strong>Open daily</strong><p>07:00 to 19:00<br>Sunday 08:00 to 16:00</p></div><div><strong>Collect or deliver</strong><p>Order by noon for same-day collection or delivery.</p></div><div><strong>Find the market</strong><p>3 Orchard Road<br>Free parking</p></div></div>');
   },foot:'GREEN LEAF'},
  /* 5 Boutique stays */
- {frame:'/concepts/stay-easy/',brand:'STAY EASY',nav:['Stays','Experiences','Arrive'],kicker:'Your next escape',title:'Arrive.<br><em>Unwind.</em>',desc:'A boutique hospitality concept designed to make discovering a stay, exploring experiences and booking feel effortless.',cta:'Find your stay',accent:'#d2ad72',deep:'#4b3a2b',bg:'#f3eee5',tile:'#e6dac8',ink:'#30281f',
+ {brand:'STAY EASY',nav:['Stays','Experiences','Arrive'],kicker:'Your next escape',title:'Arrive.<br><em>Unwind.</em>',desc:'A boutique hospitality concept designed to make discovering a stay, exploring experiences and booking feel effortless.',cta:'Find your stay',accent:'#d2ad72',deep:'#4b3a2b',bg:'#f3eee5',tile:'#e6dac8',ink:'#30281f',
   body:function(){
    var stays=[['The Garden Room','Sleeps 2','$95','Private terrace, deep bath and a garden view.'],['The Loft','Sleeps 4','$140','Two floors, a small kitchen and room to spread out.'],['The Cottage','Sleeps 6','$210','Your own cottage with a fire pit and a long table.']];
    var xp=[['Sunrise walk','A guided walk to the viewpoint, with coffee.','Daily'],['Cooking evening','Cook a local supper with our chef.','Thu and Sat'],['River picnic','A packed basket and a quiet spot by the water.','On request'],['Stargazing','Lie back, look up and learn a few constellations.','Fri']];
