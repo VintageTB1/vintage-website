@@ -81,7 +81,6 @@ function initWebGLScene(canvas,kind){
   if(!reduced)raf=requestAnimationFrame(draw);
  }
  draw(0);
- if(!reduced)raf=requestAnimationFrame(draw);
  canvas.addEventListener('webglcontextlost',function(e){e.preventDefault();if(raf)cancelAnimationFrame(raf);},{once:true});
 }
 
