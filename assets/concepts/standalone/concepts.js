@@ -6,7 +6,7 @@ const data={
 };
 const site=document.body.dataset.site,c=data[site];if(!c)return;
 const el=document.getElementById('app');
-const scene=site==='kraft-studio'?'<div class="scene" data-scene><div class="scene-object"><div class="cube"><span>FORM</span><span>FEEL</span><span>IDEA</span><span>CRAFT</span><span>STORY</span><span>MAKE</span></div><div class="orbit-card">KRAFT / 001<small>Identity in motion</small></div></div></div>':site==='green-leaf'?'<div class="scene" data-scene><div class="scene-object" style="width:320px;height:320px;transform-style:preserve-3d"><div class="product-visual" style="--fruit-a:#e5b94e;--fruit-b:#6c9a55;position:absolute;inset:25px;border-radius:50%;transform:rotateY(-24deg) rotateX(12deg);box-shadow:0 35px 80px #355c3033"><span style="font:800 25px Manrope;letter-spacing:.15em;color:#fff;z-index:2;text-shadow:0 2px 12px #18351b66">FRESH</span></div><div class="orbit-card" style="right:-5px;top:25px">GROWN CLOSE<small>Picked with care</small></div></div></div>':'<div class="scene" data-scene><div class="scene-object" style="width:360px;height:360px"><div class="villa"><div class="villa-wall"></div><div class="villa-side"></div><div class="villa-roof"></div><div class="villa-door"></div><div class="villa-window"></div></div><div class="pool"></div><div class="orbit-card">STAY AWHILE<small>Somewhere to slow down</small></div></div></div>';
+const scene=site==='kraft-studio'?'<div class="scene" data-scene><canvas class="webgl-scene" aria-hidden="true"></canvas><div class="scene-object"><div class="cube"><span>FORM</span><span>FEEL</span><span>IDEA</span><span>CRAFT</span><span>STORY</span><span>MAKE</span></div><div class="orbit-card">KRAFT / 001<small>Identity in motion</small></div></div></div>':site==='green-leaf'?'<div class="scene" data-scene><canvas class="webgl-scene" aria-hidden="true"></canvas><div class="scene-object" style="width:320px;height:320px;transform-style:preserve-3d"><div class="product-visual" style="--fruit-a:#e5b94e;--fruit-b:#6c9a55;position:absolute;inset:25px;border-radius:50%;transform:rotateY(-24deg) rotateX(12deg);box-shadow:0 35px 80px #355c3033"><span style="font:800 25px Manrope;letter-spacing:.15em;color:#fff;z-index:2;text-shadow:0 2px 12px #18351b66">FRESH</span></div><div class="orbit-card" style="right:-5px;top:25px">GROWN CLOSE<small>Picked with care</small></div></div></div>':'<div class="scene" data-scene><canvas class="webgl-scene" aria-hidden="true"></canvas><div class="scene-object" style="width:360px;height:360px"><div class="villa"><div class="villa-wall"></div><div class="villa-side"></div><div class="villa-roof"></div><div class="villa-door"></div><div class="villa-window"></div></div><div class="pool"></div><div class="orbit-card">STAY AWHILE<small>Somewhere to slow down</small></div></div></div>';
 const header='<div class="concept-note">A fictional website concept by <strong>Vintage Advertising</strong> · Demonstration only</div><div class="wrap"><header class="topbar"><a class="brand" href="#top">'+c.brand+'</a><nav class="nav">'+(site==='kraft-studio'?'<a href="#work">Work</a><a href="#approach">Approach</a><a class="nav-cta" href="#contact">Start a project</a>':site==='green-leaf'?'<a href="#market">Market</a><a href="#promise">Our promise</a><a class="nav-cta" href="#market">Shop this week</a>':'<a href="#stays">Stays</a><a href="#experiences">Experiences</a><a class="nav-cta" href="#book">Plan a stay</a>')+'</nav></header><main id="top"><section class="hero"><div><span class="eyebrow">'+c.eyebrow+'</span><h1>'+c.title.replace(' with an edge.',' with an<br><em>edge.</em>').replace(' Better days.','<br><em>Better days.</em>').replace('Unwind.','<br><em>Unwind.</em>')+'</h1><p class="hero-copy">'+c.lead+'</p><div class="hero-actions"><a class="button" href="'+(site==='kraft-studio'?'#work':site==='green-leaf'?'#market':'#stays')+'">'+c.primary+'</a><a class="text-link" href="#'+(site==='kraft-studio'?'contact':site==='green-leaf'?'promise':'experiences')+'">Discover more ↗</a></div></div>'+scene+'</section>';
 let body='';
 if(site==='kraft-studio'){
@@ -21,4 +21,69 @@ document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click'
 document.querySelectorAll('.add').forEach(b=>b.addEventListener('click',()=>{const n=document.getElementById('count');n.textContent=String(Number(n.textContent)+1);b.textContent='Added';b.disabled=true}));
 document.querySelectorAll('form').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();f.querySelector('.success').hidden=false}));
 const sceneEl=document.querySelector('[data-scene] .scene-object');if(sceneEl&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.querySelector('[data-scene]').addEventListener('pointermove',e=>{const r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;sceneEl.style.transform='rotateY('+(x*13)+'deg) rotateX('+(-y*10)+'deg)'});document.querySelector('[data-scene]').addEventListener('pointerleave',()=>sceneEl.style.transform='')}
+
+function initWebGLScene(canvas,kind){
+ if(!canvas)return;
+ var gl=canvas.getContext('webgl',{alpha:true,antialias:true,powerPreference:'low-power'});
+ if(!gl)return;
+ var vs='attribute vec3 aPosition;attribute vec3 aColor;uniform float uTime;uniform float uAspect;varying vec3 vColor;void main(){vec3 p=aPosition;float ry=uTime*0.24;float rx=0.18+sin(uTime*0.31)*0.07;float cx=cos(ry),sx=sin(ry);p=vec3(cx*p.x-sx*p.z,p.y,sx*p.x+cx*p.z);float cy=cos(rx),sy=sin(rx);p=vec3(p.x,cy*p.y-sy*p.z,sy*p.y+cy*p.z);float depth=p.z+4.2;float scale=2.15/depth;gl_Position=vec4(p.x*scale/uAspect,p.y*scale,(depth-3.0)/5.0,1.0);vColor=aColor*(0.86+0.14*max(0.0,p.y+0.35));}';
+ var fs='precision mediump float;varying vec3 vColor;void main(){gl_FragColor=vec4(vColor,0.92);}';
+ function shader(type,src){var s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){gl.deleteShader(s);return null;}return s;}
+ var v=shader(gl.VERTEX_SHADER,vs),f=shader(gl.FRAGMENT_SHADER,fs);if(!v||!f)return;
+ var program=gl.createProgram();gl.attachShader(program,v);gl.attachShader(program,f);gl.linkProgram(program);
+ if(!gl.getProgramParameter(program,gl.LINK_STATUS))return;
+ var verts=[];
+ function tri(a,b,c,col){[a,b,c].forEach(function(p){verts.push(p[0],p[1],p[2],col[0],col[1],col[2]);});}
+ function quad(a,b,c,d,col){tri(a,b,c,col);tri(a,c,d,col);}
+ function box(cx,cy,cz,sx,sy,sz,colors){
+  var x=sx/2,y=sy/2,z=sz/2;
+  quad([cx-x,cy-y,cz+z],[cx+x,cy-y,cz+z],[cx+x,cy+y,cz+z],[cx-x,cy+y,cz+z],colors[0]);
+  quad([cx+x,cy-y,cz-z],[cx-x,cy-y,cz-z],[cx-x,cy+y,cz-z],[cx+x,cy+y,cz-z],colors[1]);
+  quad([cx+x,cy-y,cz+z],[cx+x,cy-y,cz-z],[cx+x,cy+y,cz-z],[cx+x,cy+y,cz+z],colors[2]);
+  quad([cx-x,cy-y,cz-z],[cx-x,cy-y,cz+z],[cx-x,cy+y,cz+z],[cx-x,cy+y,cz-z],colors[3]);
+  quad([cx-x,cy+y,cz+z],[cx+x,cy+y,cz+z],[cx+x,cy+y,cz-z],[cx-x,cy+y,cz-z],colors[4]);
+  quad([cx-x,cy-y,cz-z],[cx+x,cy-y,cz-z],[cx+x,cy-y,cz+z],[cx-x,cy-y,cz+z],colors[5]);
+ }
+ if(kind==='kraft-studio'){
+  box(0,0,0,1.45,1.45,1.45,[[.42,.34,.57],[.23,.19,.31],[.68,.59,.82],[.48,.39,.63],[.77,.70,.88],[.34,.27,.45]]);
+  box(0,-1.05,0,2.4,.08,1.9,[[.55,.48,.66],[.38,.32,.48],[.6,.52,.7],[.4,.34,.5],[.7,.62,.78],[.3,.25,.4]]);
+ }else if(kind==='green-leaf'){
+  var lat=18,lon=28;
+  for(var i=0;i<lat;i++)for(var j=0;j<lon;j++){
+   function point(a,b){var t=Math.PI*a/lat,ph=2*Math.PI*b/lon;return [.88*Math.sin(t)*Math.cos(ph),.88*Math.cos(t),.88*Math.sin(t)*Math.sin(ph)];}
+   var a=point(i,j),b=point(i+1,j),c=point(i+1,j+1),d=point(i,j+1);
+   var g=.38+.25*(1-i/lat),col=[.2+g*.22,.34+g,.16+g*.18];
+   quad(a,b,c,d,col);
+  }
+  tri([-.05,.88,0],[-.62,1.25,.08],[.42,1.2,-.04],[.25,.52,.2]);
+  tri([-.05,.88,0],[.42,1.2,-.04],[.18,1.34,.02],[.38,.66,.28]);
+ }else{
+  box(0,-.12,0,1.8,1.05,1.35,[[.79,.69,.55],[.57,.46,.34],[.86,.77,.64],[.66,.55,.42],[.91,.84,.73],[.54,.43,.32]]);
+  quad([-1.02,.42,.78],[1.02,.42,.78],[0,1.12,.78],[0,1.12,.78],[.39,.29,.22]);
+  quad([1.02,.42,-.78],[-1.02,.42,-.78],[0,1.12,-.78],[0,1.12,-.78],[.34,.25,.2]);
+  quad([-1.02,.42,.78],[0,1.12,.78],[0,1.12,-.78],[-1.02,.42,-.78],[.47,.35,.27]);
+  quad([1.02,.42,-.78],[0,1.12,-.78],[0,1.12,.78],[1.02,.42,.78],[.55,.41,.3]);
+  quad([-1.5,-.72,1.1],[1.5,-.72,1.1],[1.5,-.72,-1.1],[-1.5,-.72,-1.1],[.36,.59,.58]);
+ }
+ var buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(verts),gl.STATIC_DRAW);
+ gl.useProgram(program);var stride=24,pa=gl.getAttribLocation(program,'aPosition'),ca=gl.getAttribLocation(program,'aColor');
+ gl.enableVertexAttribArray(pa);gl.vertexAttribPointer(pa,3,gl.FLOAT,false,stride,0);
+ gl.enableVertexAttribArray(ca);gl.vertexAttribPointer(ca,3,gl.FLOAT,false,stride,12);
+ var timeLoc=gl.getUniformLocation(program,'uTime'),aspectLoc=gl.getUniformLocation(program,'uAspect');
+ gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+ var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches,raf=0;
+ function draw(now){
+  var w=canvas.clientWidth||320,h=canvas.clientHeight||320,dpr=Math.min(window.devicePixelRatio||1,1.4);
+  var pw=Math.max(1,Math.round(w*dpr)),ph=Math.max(1,Math.round(h*dpr));
+  if(canvas.width!==pw||canvas.height!==ph){canvas.width=pw;canvas.height=ph;}
+  gl.viewport(0,0,pw,ph);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.uniform1f(timeLoc,reduced?0:now*.00035);gl.uniform1f(aspectLoc,pw/ph);gl.drawArrays(gl.TRIANGLES,0,verts.length/6);
+  if(!reduced)raf=requestAnimationFrame(draw);
+ }
+ draw(0);
+ if(!reduced)raf=requestAnimationFrame(draw);
+ canvas.addEventListener('webglcontextlost',function(e){e.preventDefault();if(raf)cancelAnimationFrame(raf);},{once:true});
+}
+
+initWebGLScene(document.querySelector('.webgl-scene'),site);
 })();
