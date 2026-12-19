@@ -53,7 +53,7 @@
     sec('vd-alt','The team','Meet your dentists','<div class="vd-cards">'+team.map(function(m){return '<article class="vd-card"><div class="vd-avatar">'+m[0].replace('Dr ','').charAt(0)+'</div><strong>'+m[0]+'</strong><em>'+m[1]+'</em></article>'}).join('')+'</div>');
   },foot:'DENTAL DIAL'},
  /* 3 Design studio */
- {brand:'KRAFT STUDIO',nav:['Selected work','Approach','Contact'],kicker:'Independent creative studio',title:'Ideas with<br><em>an edge.</em>',desc:'A refined portfolio concept for a design studio, using expressive typography, generous space and a tactile visual language.',cta:'View selected work',accent:'#b6a2df',deep:'#40335c',bg:'#f0edf7',tile:'#e1daf0',ink:'#272039',
+ {frame:'/concepts/kraft-studio/',brand:'KRAFT STUDIO',nav:['Selected work','Approach','Contact'],kicker:'Independent creative studio',title:'Ideas with<br><em>an edge.</em>',desc:'A refined portfolio concept for a design studio, using expressive typography, generous space and a tactile visual language.',cta:'View selected work',accent:'#b6a2df',deep:'#40335c',bg:'#f0edf7',tile:'#e1daf0',ink:'#272039',
   body:function(){
    var work=[['Tidewater Coffee','Identity','#40335c','#b6a2df'],['Fieldnote','Digital','#1f3d3a','#a8d8cf'],['Marrow &amp; Co','Identity','#5a2c3a','#f0b8c4'],['Lumen Health','Digital','#27406b','#a9c6f2'],['Oak Lane Books','Identity','#4a3a24','#e6cf9a'],['Parcel','Digital','#2d2d34','#d9d9e8']];
    var grid='<div class="vd-works">'+work.map(function(w){return '<article class="vd-work" data-kind="'+w[1]+'" style="--a:'+w[2]+';--b:'+w[3]+'"><div class="vd-art"><span>'+w[0].charAt(0)+'</span></div><strong>'+w[0]+'</strong><em>'+w[1]+'</em></article>'}).join('')+'</div>';
@@ -87,7 +87,7 @@
 
  var base=(document.currentScript&&document.currentScript.src||'/assets/js/concepts.js').replace(/js\/concepts\.js.*$/,'concepts/');
  var heroPhotos=[0,1,2,3,4,5].map(function(i){return base+'hero-'+i+'.jpg'});
- var plans=[['Starter','$1,500'],['Growth','$3,000'],['Starter','$1,500'],['Starter','$1,500'],['Growth','$3,000'],['Growth','$3,000']];
+ var plans=[['Starter','$1,500'],['Growth','$3,000'],['Starter','$1,500'],['Premium','$5,500'],['Growth','$3,000'],['Growth','$3,000']];
 
  function openConcept(i){var c=concepts[i];if(!c)return;lastFocus=document.activeElement;
   site.style.setProperty('--demo-hero-image','url("'+heroPhotos[i]+'")');
