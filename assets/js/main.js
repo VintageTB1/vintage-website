@@ -106,10 +106,10 @@
         .then(function () { submit.disabled = false; });
     });
   });
-  /* /contact/?service=custom (and ai, website, marketing) preselects the service */
+  /* /contact/?service=custom (and ai, website) preselects the service */
   (function () {
     var q = ''; try { q = (new URLSearchParams(location.search).get('service') || '').toLowerCase(); } catch (e) { return; }
-    var map = { custom: 'Custom technology', ai: 'AI automation', website: 'Website', marketing: 'Marketing' };
+    var map = { custom: 'Custom technology', ai: 'AI automation', website: 'Website' };
     var sel = $('#c-service'); if (!sel || !map[q]) return;
     $$('option', sel).forEach(function (o) { if (o.textContent === map[q]) sel.value = o.value || o.textContent; });
   })();
