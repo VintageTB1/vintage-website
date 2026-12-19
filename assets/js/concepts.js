@@ -74,7 +74,7 @@
     sec('','Visit','Come and see us','<div class="vd-cols"><div><strong>Open daily</strong><p>07:00 to 19:00<br>Sunday 08:00 to 16:00</p></div><div><strong>Collect or deliver</strong><p>Order by noon for same-day collection or delivery.</p></div><div><strong>Find the market</strong><p>3 Orchard Road<br>Free parking</p></div></div>');
   },foot:'GREEN LEAF'},
  /* 5 Boutique stays */
- {brand:'STAY EASY',nav:['Stays','Experiences','Arrive'],kicker:'Your next escape',title:'Arrive.<br><em>Unwind.</em>',desc:'A boutique hospitality concept designed to make discovering a stay, exploring experiences and booking feel effortless.',cta:'Find your stay',accent:'#d2ad72',deep:'#4b3a2b',bg:'#f3eee5',tile:'#e6dac8',ink:'#30281f',
+ {frame:'/concepts/stay-easy/',brand:'STAY EASY',nav:['Stays','Experiences','Arrive'],kicker:'Your next escape',title:'Arrive.<br><em>Unwind.</em>',desc:'A boutique hospitality concept designed to make discovering a stay, exploring experiences and booking feel effortless.',cta:'Find your stay',accent:'#d2ad72',deep:'#4b3a2b',bg:'#f3eee5',tile:'#e6dac8',ink:'#30281f',
   body:function(){
    var stays=[['The Garden Room','Sleeps 2','$95','Private terrace, deep bath and a garden view.'],['The Loft','Sleeps 4','$140','Two floors, a small kitchen and room to spread out.'],['The Cottage','Sleeps 6','$210','Your own cottage with a fire pit and a long table.']];
    var xp=[['Sunrise walk','A guided walk to the viewpoint, with coffee.','Daily'],['Cooking evening','Cook a local supper with our chef.','Thu and Sat'],['River picnic','A packed basket and a quiet spot by the water.','On request'],['Stargazing','Lie back, look up and learn a few constellations.','Fri']];
@@ -87,7 +87,7 @@
 
  var base=(document.currentScript&&document.currentScript.src||'/assets/js/concepts.js').replace(/js\/concepts\.js.*$/,'concepts/');
  var heroPhotos=[0,1,2,3,4,5].map(function(i){return base+'hero-'+i+'.jpg'});
- var plans=[['Starter','$1,500'],['Growth','$3,000'],['Starter','$1,500'],['Premium','$5,500'],['Growth','$3,000'],['Growth','$3,000']];
+ var plans=[['Starter','$1,500'],['Growth','$3,000'],['Starter','$1,500'],['Premium','$5,500'],['Growth','$3,000'],['Premium','$5,500']];
 
  function openConcept(i){var c=concepts[i];if(!c)return;lastFocus=document.activeElement;
   site.style.setProperty('--demo-hero-image','url("'+heroPhotos[i]+'")');
