@@ -11,12 +11,13 @@
     var cat = data.filter(function (c) { return c.key === $('e-cat').value; })[0]; if (!cat) return;
     var p = cat.plans.filter(function (x) { return x.name === $('e-plan').value; })[0] || cat.plans[0];
     var care = $('e-care').checked, h = '<strong>' + esc(p.name) + '</strong><br>';
-    if (p.once != null) h += money(p.once) + ' one-time' + (care && p.month != null ? ' + ' + money(p.month) + ' per month ' + (cat.key === 'websites' ? 'care plan' : 'monthly plan') : '');
+    if (p.once != null) h += money(p.once) + ' one-time' + (care && p.month != null ? ' + ' + money(p.month) + ' per month ' + (cat.key === 'websites' ? 'optional Care Plan' : 'monthly plan') : '');
     else h += money(p.month) + ' per month';
     $('e-out').innerHTML = h;
   }
-  function plans() { var cat = data.filter(function (c) { return c.key === $('e-cat').value; })[0]; $('e-plan').innerHTML = cat ? cat.plans.map(function (p) { return '<option>' + esc(p.name) + '</option>'; }).join('') : ''; est(); }
-  fetch((cfg.backend || '').replace(/\/$/, '') + '/api/pricing').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j && j.categories) { data = j.categories; plans(); } }).catch(function () {});
+  function plans() { var cat = data.filter(function (c) { return c.key === $('e-cat').value; })[0]; var ec = $('e-care'); if (cat) { ec.disabled = cat.key === 'ai'; ec.checked = cat.key === 'ai'; }
+    $('e-plan').innerHTML = cat ? cat.plans.map(function (p) { return '<option>' + esc(p.name) + '</option>'; }).join('') : ''; est(); }
+  fetch((cfg.backend || '').replace(/\/$/, '') + '/api/pricing').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j && j.categories) { data = j.categories.filter(function (c) { return c.key === 'websites' || c.key === 'ai'; }); plans(); } }).catch(function () {});
   $('e-cat').addEventListener('change', plans); $('e-plan').addEventListener('change', est); $('e-care').addEventListener('change', est); plans();
 
   /* Discovery: creates a record in the existing lead system, with consent */
