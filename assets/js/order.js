@@ -6,7 +6,7 @@
   function show() {
     var p = plans[el.namedItem('pack').value]; if (!p) return;
     price.textContent = p.once != null
-      ? usd(p.once) + ' one-time. 50% deposit due now: ' + usd(Math.round(p.once / 2)) + '.' + (p.month ? ' Monthly plan: ' + usd(p.month) + '.' : '')
+      ? usd(p.once) + ' one-time. 50% deposit due now: ' + usd(Math.round(p.once / 2)) + '.' + (p.month ? (el.namedItem('pack').value.indexOf('websites:') === 0 ? ' Optional care plan: ' : ' Monthly plan: ') + usd(p.month) + ' per month.' : '')
       : usd(p.month) + ' per month. First month due now.';
   }
   fetch(api + '/api/pricing').then(function (r) { return r.json(); }).then(function (d) {
