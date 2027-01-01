@@ -40,7 +40,7 @@
   function layout() {
     var r = canvas.getBoundingClientRect();
     CW = Math.max(200, r.width); CH = Math.max(160, r.height);
-    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    DPR = Math.min(window.devicePixelRatio || 1, innerWidth < 900 ? 1.25 : 1.5);
     var w = Math.round(CW * DPR), h = Math.round(CH * DPR);
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
     var wantSP = Math.max(0.9, Math.min(2.4, (CW / 760) * DPR));

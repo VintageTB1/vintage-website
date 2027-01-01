@@ -60,7 +60,7 @@
 .terms b{font:500 10px/1.6 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--copper)}
 
 /* ---------- walk mode: one sticky stage, scroll drives the video ---------- */
-.has-walk .walk{height:calc(var(--walk-vh,15) * 60svh + 100svh)}
+.has-walk .walk{height:calc(var(--walk-vh,15) * 40svh + 100svh)}
 .has-walk .walk__stage{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--navy-deep)}
 .has-walk .walk__media{display:block;position:absolute;inset:0;z-index:0;overflow:hidden}
 .walk__video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:var(--navy-deep);transform:scale(1.02)}

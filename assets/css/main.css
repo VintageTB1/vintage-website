@@ -357,3 +357,7 @@ form.f{display:grid;gap:26px}
 .vd-stay:nth-child(2) .vd-photo{background-position:70% 40%}.vd-stay:nth-child(3) .vd-photo{background-position:10% 80%}
 .vd-swatch{background:url("../concepts/hero-4.jpg") 50% 85%/cover}
 .vd-prod:nth-child(2n) .vd-swatch{background-position:20% 90%}.vd-prod:nth-child(3n) .vd-swatch{background-position:85% 70%}
+
+/* first screen shows at once, without waiting for the animation library */
+.js-anim .room--hero [data-reveal],.js-anim .room--hero [data-fade],.js-anim .hero [data-reveal],.js-anim .hero [data-fade]{opacity:1;transform:none}
+.js-anim .room--hero .line>span,.js-anim .hero .line>span{transform:none}
