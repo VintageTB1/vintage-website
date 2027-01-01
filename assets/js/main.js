@@ -39,6 +39,18 @@
     });
   }
 
+  doc.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-consent-reset]'); if (!a) return;
+    e.preventDefault();
+    try { localStorage.removeItem(CONSENT_KEY); } catch (x) { /* storage blocked */ }
+    var h = location.hostname.replace(/^www\./, '');
+    doc.cookie.split(';').forEach(function (c) {
+      var n = c.split('=')[0].trim(); if (n.indexOf('_ga') !== 0) return;
+      ['', ';domain=.' + h].forEach(function (d) { doc.cookie = n + '=;max-age=0;path=/' + d; });
+    });
+    location.reload();
+  });
+
   /* ---------- header, menu ---------- */
   var header = $('.site-header'), lastY = 0, ticking = false;
   function onScroll() {
